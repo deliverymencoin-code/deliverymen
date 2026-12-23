@@ -3,215 +3,1437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deliverymen.co.in | Nathaniel Air Express Cargo</title>
+  <title>Deliverymen.co.in | Nathaniel Air Express Cargo Service Co.</title>
+  <meta name="description" content="Nathaniel Air Express Cargo Service Co. — Global Logistics, Air Freight, Express Courier & Customs Clearance from Gurugram to 220+ countries via DHL, FedEx, UPS, Aramex & SpiceJet Cargo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      color: #1f2937;
-      background-color: #f8fafc;
-      line-height: 1.6;
+    :root {
+      --navy: #030b17;
+      --navy-2: #081629;
+      --red: #e60000;
+      --red-dark: #b91c1c;
+      --gold: #f5b900;
+      --gold-dark: #d9a300;
+      --slate: #475569;
+      --slate-light: #94a3b8;
+      --bg: #f4f7fb;
+      --white: #ffffff;
+      --border: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 8px 24px rgba(3, 11, 23, 0.06);
+      --shadow-lg: 0 24px 60px rgba(3, 11, 23, 0.14);
+      --radius: 16px;
     }
-    header {
-      background: #0b132b;
-      color: #ffffff;
-      padding: 16px 24px;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: #00060d;
+      color: #cbd5e1;
+      font-size: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      border-bottom: 3px solid #d4af37;
+      gap: 10px;
+    }
+    .topbar a:hover { color: var(--gold); }
+    .topbar i { color: var(--gold); margin-right: 5px; }
+    .topbar .divider { margin: 0 10px; opacity: 0.3; }
+
+    /* Header / Navbar */
+    header {
+      background: rgba(3, 11, 23, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 3px solid var(--red);
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
     }
     .brand {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-    .brand span { color: #d4af37; }
-    nav a {
-      color: #e2e8f0;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.95rem;
-      font-weight: 500;
-    }
-    nav a:hover { color: #d4af37; }
-
-    .hero {
-      background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
-      color: #ffffff;
-      text-align: center;
-      padding: 64px 20px;
-    }
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 12px;
-    }
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 28px;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-    }
-
-    .track-box {
-      max-width: 520px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 12px;
-      border-radius: 8px;
       display: flex;
-      gap: 10px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      align-items: center;
+      gap: 12px;
     }
-    .track-box input {
-      flex: 1;
-      padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 1rem;
-      outline: none;
+    .brand-logo {
+      height: 48px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
     }
-    .track-box button {
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
+    .footer-logo {
+      height: 46px;
+      width: auto;
+      max-width: 230px;
+      object-fit: contain;
+      display: block;
     }
-    .track-box button:hover { background: #b91c1c; }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 50px 20px;
-    }
-    .section-title {
-      text-align: center;
-      font-size: 1.75rem;
-      color: #0b132b;
-      margin-bottom: 32px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    nav.desktop-nav {
+      display: flex;
+      align-items: center;
       gap: 20px;
     }
-    .card {
-      background: #ffffff;
-      padding: 24px;
+    nav.desktop-nav a {
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+    nav.desktop-nav a:hover { color: var(--gold); }
+    .btn-portal {
+      background: var(--red);
+      color: #fff !important;
+      padding: 10px 18px;
       border-radius: 8px;
-      border-top: 4px solid #1d4ed8;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      font-weight: 800;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      box-shadow: 0 6px 15px rgba(230,0,0,0.3);
+      transition: 0.25s;
     }
-    .card h3 {
-      color: #0b132b;
-      margin-bottom: 8px;
-      font-size: 1.15rem;
-    }
-    .card p {
-      color: #475569;
-      font-size: 0.95rem;
+    .btn-portal:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
     }
 
-    .contact-strip {
-      background: #0b132b;
+    /* Mobile Drawer */
+    .mobile-nav {
+      display: none;
+      background: #030b17;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 16px 24px 24px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
       color: #e2e8f0;
-      padding: 40px 20px;
+      padding: 11px 0;
+      font-size: 14px;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-nav .btn-portal {
+      display: inline-block;
+      margin-top: 12px;
       text-align: center;
     }
-    .contact-strip h2 {
-      color: #ffffff;
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(230, 0, 0, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(245, 185, 0, 0.14), transparent 45%),
+        linear-gradient(135deg, #020812 0%, #071a32 55%, #160607 100%);
+      color: #fff;
+      padding: 78px 0 112px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+    .hero .container { position: relative; z-index: 2; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230,0,0,0.18);
+      border: 1px solid rgba(230,0,0,0.55);
+      color: #fecaca;
+      padding: 7px 18px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.12;
+      max-width: 960px;
+      margin: 0 auto 18px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: #ff1e1e; }
+    .hero p {
+      color: #cbd5e1;
+      max-width: 720px;
+      margin: 0 auto 34px;
+      font-size: 1.05rem;
+    }
+    .hero-track {
+      max-width: 640px;
+      margin: 0 auto 26px;
+      background: #fff;
+      padding: 8px;
+      border-radius: 14px;
+      display: flex;
+      gap: 8px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .hero-track input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    .hero-track button {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .hero-track button:hover { background: var(--red-dark); }
+
+    .quick-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .tool-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #f8fafc;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tool-pill:hover {
+      background: var(--gold);
+      color: #030b17;
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Trust / Carrier Strip */
+    .carrier-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 0;
+      overflow: hidden;
+    }
+    .carrier-track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #64748b;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+    }
+    .carrier-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      color: #334155;
+    }
+    .carrier-track i { color: var(--red); }
+
+    /* 4 Freight Modes Strip */
+    .freight-strip {
+      max-width: 1220px;
+      margin: -54px auto 64px;
+      background: #e8ebe6;
+      border-radius: 18px;
+      padding: 44px 38px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+      box-shadow: 0 22px 55px rgba(3, 11, 23, 0.12);
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .freight-item {
+      padding: 10px;
+      transition: 0.25s;
+    }
+    .freight-item:hover { transform: translateY(-4px); }
+    .freight-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--navy);
+      margin-bottom: 14px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    .freight-item h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    .freight-item p {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    /* Section Styles */
+    .section-tag {
+      display: inline-block;
+      background: #fff1f2;
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    /* Split Sections */
+    .split-section {
+      max-width: 1220px;
+      margin: 0 auto 84px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .split-text h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .split-text p {
+      color: var(--slate);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .feature-grid div {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .feature-grid i { color: var(--red); }
+
+    .btn-red {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-red:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(230,0,0,0.3);
+    }
+
+    .split-img { position: relative; }
+    .split-img img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 16px 16px 0 var(--navy);
+      object-fit: cover;
+      max-height: 380px;
+    }
+    .stat-badge {
+      position: absolute;
+      bottom: -20px;
+      left: -18px;
+      background: var(--red);
+      color: #fff;
+      padding: 16px 26px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(230,0,0,0.4);
+    }
+    .stat-badge strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .stat-badge span {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* Interactive 3-Step Quote Matrix */
+    .quote-section {
+      max-width: 1220px;
+      margin: 0 auto 90px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .quote-info {
+      background: #fff;
+      padding: 36px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .quote-info h2 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .quote-info p {
+      font-size: 13.5px;
+      color: var(--slate);
+      margin-bottom: 24px;
+    }
+    .hotline-card {
+      border-left: 4px solid var(--red);
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .hotline-card span {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+    }
+    .hotline-card strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 5px 0 2px;
+    }
+    .hotline-card small { color: #64748b; font-size: 12px; }
+
+    .quote-widget {
+      background: #fff;
+      padding: 36px;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 6px;
+      border-radius: 12px;
+      margin-bottom: 26px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 11.5px;
+      cursor: pointer;
+      color: #334155;
+      transition: 0.2s;
+      font-family: inherit;
+      letter-spacing: 0.4px;
+    }
+    .mode-tab.active {
+      background: var(--gold);
+      color: #030b17;
+      box-shadow: 0 4px 12px rgba(245, 185, 0, 0.35);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+      gap: 8px;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .step-item.active { color: #0f172a; }
+    .step-item.active .step-num { background: var(--red); }
+    .step-item.done .step-num { background: #16a34a; }
+    .step-line { flex: 1; height: 2px; background: #e2e8f0; }
+
+    .q-step { display: none; }
+    .q-step.active { display: block; }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .q-field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+    .q-field input,
+    .q-field select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+      background: #fff;
+      transition: 0.2s;
+    }
+    .q-field input:focus,
+    .q-field select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(230,0,0,0.08);
+    }
+
+    .q-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #f1f5f9;
+    }
+    .btn-outline {
+      background: #fff;
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-gold {
+      background: var(--gold);
+      color: #030b17;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.4px;
+      transition: 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+    /* Account Banner */
+    .account-banner {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 74px 0 118px;
+      border-bottom: 5px solid var(--red);
+      position: relative;
+    }
+    .account-banner h2 {
+      font-size: clamp(1.8rem, 3.8vw, 2.7rem);
+      font-weight: 900;
       margin-bottom: 12px;
     }
-    .contact-strip p {
-      margin: 6px 0;
-      font-size: 0.98rem;
+    .account-banner h2 span { color: var(--red); }
+    .account-banner p {
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 15px;
     }
-    .contact-strip a {
-      color: #d4af37;
-      text-decoration: none;
+    .account-cards {
+      max-width: 1120px;
+      margin: -68px auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      position: relative;
+      z-index: 5;
     }
-    footer {
-      background: #070d1e;
-      color: #94a3b8;
+    .acc-card {
+      background: #fff;
+      padding: 34px 26px;
+      border-radius: 14px;
       text-align: center;
-      padding: 16px;
-      font-size: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      border-top: 3px solid transparent;
+      transition: 0.25s;
     }
-    @media (max-width: 540px) {
-      .track-box { flex-direction: column; }
-      header { flex-direction: column; gap: 10px; }
-      nav a { margin: 0 10px; }
+    .acc-card:hover {
+      border-top-color: var(--red);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .acc-card i {
+      font-size: 26px;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .acc-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .acc-card p { font-size: 13.5px; color: var(--slate); }
+
+    /* Corporate Hub */
+    .corp-section {
+      background: #56697f;
+      color: #fff;
+      padding: 76px 0;
+      margin-bottom: 80px;
+    }
+    .corp-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .corp-left h2 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+    .corp-left h2 span { color: var(--red); }
+    .corp-left p {
+      color: #f1f5f9;
+      font-size: 14.5px;
+      margin-bottom: 24px;
+    }
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: 0.25s;
+    }
+    .btn-dark:hover { background: #000; transform: translateY(-2px); }
+
+    .corp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .corp-card {
+      background: #fff;
+      color: #0f172a;
+      padding: 26px;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      transition: 0.2s;
+    }
+    .corp-card:hover { transform: translateY(-4px); }
+    .corp-card i {
+      color: var(--red);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+    .corp-card h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
+    .corp-card p { font-size: 12.5px; color: var(--slate); }
+
+    /* Footer */
+    footer {
+      background: #000710;
+      color: #cbd5e1;
+      padding: 60px 0 26px;
+      border-top: 4px solid var(--red);
+    }
+    .footer-grid {
+      max-width: 1220px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 36px;
+    }
+    .footer-grid h4 {
+      color: #fff;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+    .footer-grid li { margin-bottom: 9px; font-size: 13.5px; }
+    .footer-grid a:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* Floating Buttons */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: #25d366;
+      color: #fff;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 10px 24px rgba(37,211,102,0.45);
+      z-index: 999;
+      transition: 0.25s;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    .top-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--gold);
+      color: #030b17;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 999;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 50%;
+      transform: translateX(50%) translateY(100px);
+      background: #030b17;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.15);
+      z-index: 2000;
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .toast.show {
+      transform: translateX(50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      nav.desktop-nav { display: none; }
+      .menu-toggle { display: block; }
+      .split-section, .quote-section, .corp-inner {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .freight-strip {
+        margin: -40px 16px 56px;
+        padding: 32px 24px;
+      }
+      .q-grid, .corp-grid, .feature-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-badge {
+        left: 12px;
+        bottom: -14px;
+      }
+      .hero-track { flex-direction: column; }
+      .hero-track button { width: 100%; }
+      .mode-tabs { grid-template-columns: 1fr; }
+      .stepper { overflow-x: auto; }
+      .brand-logo { height: 40px; max-width: 190px; }
     }
   </style>
 </head>
-<body>
+<body id="top">
 
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <i class="fas fa-phone-alt"></i> +91 8181810580
+        <span class="divider">|</span>
+        <i class="fas fa-envelope"></i> support@deliverymen.co.in
+      </div>
+      <div>
+        GSTIN: <strong>06AAWFN6687J1Z9</strong>
+        <span class="divider">|</span>
+        Gurugram, Haryana
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
   <header>
-    <div class="brand">DELIVERY<span>MEN</span>.co.in</div>
-    <nav>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
-      <a href="https://app.deliverymen.co.in" target="_blank">Client Portal</a>
-    </nav>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" aria-label="Deliverymen.co.in">
+        <img
+          src="DMImages/Logo/logo/ImageHandler.png"
+          onerror="this.onerror=null;this.src='public_html/DMImages/Logo/logo/ImageHandler.png';"
+          alt="Deliverymen.co.in | Nathaniel Air Express"
+          class="brand-logo"
+        >
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="tracking.html">Track</a>
+        <a href="volumetric.html">Volumetric Calc</a>
+        <a href="hsn.html">HSN Finder</a>
+        <a href="transporter.html">Transporter ID</a>
+        <a href="pincode-domestic.html">Domestic Pin</a>
+        <a href="pincode-international.html">Intl Pin</a>
+        <a href="https://app.deliverymen.co.in" target="_blank" class="btn-portal">Client Portal</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="tracking.html">Track Shipment</a>
+      <a href="volumetric.html">Volumetric Calculator</a>
+      <a href="hsn.html">HSN Code Finder</a>
+      <a href="transporter.html">Transporter ID</a>
+      <a href="pincode-domestic.html">Domestic Pin Codes</a>
+      <a href="pincode-international.html">International Pin Codes</a>
+      <a href="https://app.deliverymen.co.in" target="_blank" class="btn-portal">Client Portal Login</a>
+    </div>
   </header>
 
+  <!-- Hero -->
   <section class="hero">
-    <h1>Domestic & International Courier & Cargo</h1>
-    <p>Fast, reliable logistics by Nathaniel Air Express Cargo Service Co. — Air Cargo, Express Parcels, Imports & Customs Clearance.</p>
-    <form class="track-box" onsubmit="goToTracking(event)">
-      <input type="text" id="awbInput" placeholder="Enter Tracking / AWB Number" required />
-      <button type="submit">Track Now</button>
-    </form>
-  </section>
+    <div class="container">
+      <div class="hero-badge">
+        <i class="fas fa-globe-asia"></i> Nathaniel Air Express Cargo Service Co.
+      </div>
+      <h1>Global Logistics & <span>Express Courier</span> Network</h1>
+      <p>Connecting Gurugram & India to 220+ international destinations via DHL, FedEx, UPS, Aramex, SpiceJet Cargo & our dedicated air-express network.</p>
 
-  <section id="services" class="container">
-    <h2 class="section-title">Our Core Services</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Domestic Express</h3>
-        <p>Door-to-door parcel and document delivery across India with leading courier partners and real-time tracking.</p>
-      </div>
-      <div class="card">
-        <h3>International Shipping</h3>
-        <p>Worldwide express delivery through DHL, FedEx, UPS, Aramex, and Skynet with end-to-end support.</p>
-      </div>
-      <div class="card">
-        <h3>Air Cargo & Freight</h3>
-        <p>Airport-to-airport and commercial B2B air cargo solutions for urgent and heavy shipments.</p>
-      </div>
-      <div class="card">
-        <h3>Imports & Customs</h3>
-        <p>Hassle-free USA & China imports, HSN classification, and complete customs documentation support.</p>
+      <form class="hero-track" onsubmit="goTrack(event)">
+        <input type="text" id="heroAwb" placeholder="Enter Tracking / AWB Number (e.g. DM607001)..." required>
+        <button type="submit"><i class="fas fa-search"></i> Track Shipment</button>
+      </form>
+
+      <div class="quick-tools">
+        <a href="volumetric.html" class="tool-pill"><i class="fas fa-box"></i> Volumetric Calculator</a>
+        <a href="hsn.html" class="tool-pill"><i class="fas fa-barcode"></i> HSN Code Finder</a>
+        <a href="transporter.html" class="tool-pill"><i class="fas fa-id-card"></i> Transporter ID</a>
+        <a href="pincode-domestic.html" class="tool-pill"><i class="fas fa-map-marker-alt"></i> Domestic Pin Codes</a>
+        <a href="pincode-international.html" class="tool-pill"><i class="fas fa-globe"></i> International Pin Codes</a>
       </div>
     </div>
   </section>
 
-  <section id="contact" class="contact-strip">
-    <h2>Contact Us</h2>
-    <p><strong>Nathaniel Air Express Cargo Service Co.</strong></p>
-    <p>Sector-11, Model Town, Gurugram, Haryana</p>
-    <p>Email: <a href="mailto:sunilkumar@deliverymen.co.in">sunilkumar@deliverymen.co.in</a></p>
-    <p>Phone / WhatsApp: <a href="tel:+91XXXXXXXXXX">+91-XXXXXXXXXX</a></p>
+  <!-- Carrier Network Bar -->
+  <div class="carrier-bar">
+    <div class="container carrier-track">
+      <span><i class="fas fa-plane-departure"></i> DHL Express</span>
+      <span><i class="fas fa-shipping-fast"></i> FedEx</span>
+      <span><i class="fas fa-box-open"></i> UPS</span>
+      <span><i class="fas fa-globe"></i> Aramex</span>
+      <span><i class="fas fa-plane"></i> SpiceJet Cargo</span>
+      <span><i class="fas fa-truck"></i> BlueDart & Delhivery</span>
+    </div>
+  </div>
+
+  <!-- 4 Freight Modes -->
+  <section class="freight-strip">
+    <div class="freight-item">
+      <div class="freight-icon"><i class="fas fa-ship"></i></div>
+      <h3>Ocean Freight</h3>
+      <p>Secure and cost-effective sea cargo solutions for international trade. Reliable handling of bulk shipments across global ports.</p>
+    </div>
+    <div class="freight-item">
+      <div class="freight-icon"><i class="fas fa-train"></i></div>
+      <h3>Rail Freight</h3>
+      <p>Swift and dependable cargo movement via the vast Indian Railways network, ideal for domestic long-haul logistics.</p>
+    </div>
+    <div class="freight-item">
+      <div class="freight-icon"><i class="fas fa-truck"></i></div>
+      <h3>Land Freight</h3>
+      <p>Efficient road transport and trucking services across India, providing safe door-to-door delivery for all commercial goods.</p>
+    </div>
+    <div class="freight-item">
+      <div class="freight-icon"><i class="fas fa-plane"></i></div>
+      <h3>Air Freight</h3>
+      <p>Premium air cargo services for urgent, time-sensitive shipments, ensuring your goods reach via the fastest flight routes.</p>
+    </div>
   </section>
 
+  <!-- Global Air Freight Split -->
+  <section class="split-section">
+    <div class="split-text">
+      <span class="section-tag"><i class="fas fa-plane"></i> Priority Air Cargo</span>
+      <h2>Global Air Freight with Surgical Precision</h2>
+      <p>Nathaniel Air Express coordinates complex international air transportation for time-sensitive cargo. Connecting Gurugram to 220+ countries with priority clearance.</p>
+      <div class="feature-grid">
+        <div><i class="fas fa-check-circle"></i> 24/7 Global Tracking</div>
+        <div><i class="fas fa-check-circle"></i> Express Customs</div>
+        <div><i class="fas fa-check-circle"></i> Priority Boarding</div>
+        <div><i class="fas fa-check-circle"></i> Door-to-Door Delivery</div>
+      </div>
+      <a href="#quote" class="btn-red">Check Global Rates <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Global Freight">
+    </div>
+  </section>
+
+  <!-- Interactive 3-Step Freight Quotation Matrix -->
+  <section id="quote" class="quote-section">
+    <div class="quote-info">
+      <span class="section-tag"><i class="fas fa-plane"></i> Global Distribution Matrix</span>
+      <h2>Request an Immediate Freight Quotation</h2>
+      <p>Input your strategic delivery markers. Our core algorithm handles route telemetry, multi-carrier pricing tables and absolute freight metrics instantly.</p>
+      <div class="hotline-card">
+        <span><i class="fas fa-phone-alt"></i> Operations Hotline Desk</span>
+        <strong>+91 8181810580</strong>
+        <small>24/7 Priority Freight Support</small>
+      </div>
+    </div>
+
+    <div class="quote-widget">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" onclick="setMode(this, 'International')">🌍 INTERNATIONAL</button>
+        <button type="button" class="mode-tab" onclick="setMode(this, 'Domestic Courier')">🇮🇳 DOMESTIC COURIER</button>
+        <button type="button" class="mode-tab" onclick="setMode(this, 'Airport to Airport')">✈️ AIRPORT TO AIRPORT</button>
+      </div>
+
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="step-item active" id="stepInd1" onclick="goStep(1)">
+          <span class="step-num">1</span> Profile
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="stepInd2" onclick="goStep(2)">
+          <span class="step-num">2</span> Routing
+        </div>
+        <div class="step-line"></div>
+        <div class="step-item" id="stepInd3" onclick="goStep(3)">
+          <span class="step-num">3</span> Cargo
+        </div>
+      </div>
+
+      <form onsubmit="sendQuoteWhatsApp(event)">
+        <!-- STEP 1: PROFILE -->
+        <div class="q-step active" id="qStep1">
+          <div class="q-grid">
+            <div class="q-field">
+              <label>Enterprise Identity / Name</label>
+              <input type="text" id="qName" placeholder="Full Name or Company" required>
+            </div>
+            <div class="q-field">
+              <label>Contact Communications Line</label>
+              <input type="tel" id="qPhone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field">
+              <label>Corporate Email Target</label>
+              <input type="email" id="qEmail" placeholder="name@company.com">
+            </div>
+            <div class="q-field">
+              <label>Pickup / Origin City</label>
+              <input type="text" id="qOrigin" placeholder="e.g. Gurugram / Delhi / Mumbai" value="Gurugram">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: ROUTING -->
+        <div class="q-step" id="qStep2">
+          <div class="q-grid">
+            <div class="q-field">
+              <label>Destination Country / City</label>
+              <input type="text" id="qDest" placeholder="e.g. USA / London / Dubai / Mumbai" required>
+            </div>
+            <div class="q-field">
+              <label>Delivery Priority</label>
+              <select id="qPriority">
+                <option value="Express Priority (1-3 Days)">Express Priority (1-3 Days)</option>
+                <option value="Standard Air Freight (3-6 Days)">Standard Air Freight (3-6 Days)</option>
+                <option value="Economy / Consolidated Cargo">Economy / Consolidated Cargo</option>
+              </select>
+            </div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field">
+              <label>Estimated Dispatch Date</label>
+              <input type="date" id="qDate">
+            </div>
+            <div class="q-field">
+              <label>Pickup Service Required?</label>
+              <select id="qPickup">
+                <option value="Yes - Doorstep Pickup">Yes - Doorstep Pickup</option>
+                <option value="No - Drop at Gurugram Hub">No - Drop at Gurugram Hub</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: CARGO -->
+        <div class="q-step" id="qStep3">
+          <div class="q-grid">
+            <div class="q-field">
+              <label>Approx Weight (KG)</label>
+              <input type="number" step="0.1" id="qWeight" placeholder="e.g. 10.5" required>
+            </div>
+            <div class="q-field">
+              <label>Cargo Type</label>
+              <select id="qType">
+                <option value="Documents">Documents</option>
+                <option value="Commercial Parcel">Commercial Parcel</option>
+                <option value="Non-Commercial / Gift">Non-Commercial / Gift</option>
+                <option value="Heavy Air Cargo">Heavy Air Cargo</option>
+              </select>
+            </div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field">
+              <label>Dimensions (L × W × H cm) — Optional</label>
+              <input type="text" id="qDims" placeholder="e.g. 40 x 30 x 25">
+            </div>
+            <div class="q-field">
+              <label>Declared Value (INR / USD) — Optional</label>
+              <input type="text" id="qValue" placeholder="e.g. 25,000 INR">
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="q-actions">
+          <button type="button" class="btn-outline" id="prevBtn" onclick="prevStep()" style="display:none;">← Back</button>
+          <button type="button" class="btn-gold" id="nextBtn" onclick="nextStep()">Continue →</button>
+          <button type="submit" class="btn-gold" id="submitBtn" style="display:none;">Generate Intelligent Route Matrix →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Business Account Banner -->
+  <section class="account-banner">
+    <div class="container">
+      <h2>Open Your <span>Nathaniel</span> Business Account</h2>
+      <p>Start your professional logistics journey today. Scale your business with Gurugram's most reliable network and exclusive corporate privileges.</p>
+      <a href="https://app.deliverymen.co.in" target="_blank" class="btn-red">Get Started & Open Account</a>
+    </div>
+  </section>
+
+  <div class="account-cards">
+    <div class="acc-card">
+      <i class="fas fa-truck-pickup"></i>
+      <h3>Book Pickup</h3>
+      <p>Schedule your professional logistics pickup in 60 seconds.</p>
+    </div>
+    <div class="acc-card">
+      <i class="fas fa-calculator"></i>
+      <h3>Instant Quote</h3>
+      <p>Transparent pricing for over 220+ global destinations.</p>
+    </div>
+    <div class="acc-card">
+      <i class="fas fa-briefcase"></i>
+      <h3>Corporate Edge</h3>
+      <p>Advanced logistics solutions for business enterprises.</p>
+    </div>
+  </div>
+
+  <!-- Corporate Hub -->
+  <section class="corp-section">
+    <div class="corp-inner">
+      <div class="corp-left">
+        <h2>Scale with <span>Nathaniel</span> Corporate Hub</h2>
+        <p>Designed for high-frequency shippers who demand precision, priority customs clearance, and dedicated account management.</p>
+        <a href="https://wa.me/918181810580?text=Hello%20Nathaniel%20Air%20Express%2C%20I%20want%20to%20open%20a%20Corporate%20Account." target="_blank" class="btn-dark">Send Account Request <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="corp-grid">
+        <div class="corp-card">
+          <i class="fas fa-percent"></i>
+          <h4>Volume Rebates</h4>
+          <p>Flat discounts based on your monthly shipping frequency and weight.</p>
+        </div>
+        <div class="corp-card">
+          <i class="fas fa-file-invoice-dollar"></i>
+          <h4>Priority Billing</h4>
+          <p>Weekly and monthly credit cycles to support your business cash flow.</p>
+        </div>
+        <div class="corp-card">
+          <i class="fas fa-user-tie"></i>
+          <h4>Logistics Advisor</h4>
+          <p>Dedicated personal manager to handle complex global clearances.</p>
+        </div>
+        <div class="corp-card">
+          <i class="fas fa-shield-alt"></i>
+          <h4>Alpha Security</h4>
+          <p>First-priority cargo boarding and enhanced safety for high-value goods.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elite Logistics Hub for Gurgaon -->
+  <section class="split-section">
+    <div class="split-img">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Air Cargo Hub Gurgaon">
+      <div class="stat-badge">
+        <strong>445k+</strong>
+        <span>Delivered</span>
+      </div>
+    </div>
+    <div class="split-text">
+      <span class="section-tag"><i class="fas fa-award"></i> Gurugram Headquarters</span>
+      <h2>Elite Logistics Hub for Gurgaon</h2>
+      <p>Nathaniel Air Express coordinates complex transportation through qualified professionals. We leverage a verified partner network including SpiceJet Cargo, DHL, FedEx, UPS, BlueDart & Delhivery to ensure safe, secure delivery.</p>
+      <a href="https://wa.me/918181810580" target="_blank" class="btn-red">Contact Our Experts <i class="fab fa-whatsapp"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
   <footer>
-    &copy; 2026 Deliverymen.co.in | Nathaniel Air Express Cargo Service Co. All rights reserved.
+    <div class="footer-grid">
+      <div>
+        <div style="margin-bottom:14px;">
+          <img
+            src="DMImages/Logo/logo/ImageHandler.png"
+            onerror="this.onerror=null;this.src='public_html/DMImages/Logo/logo/ImageHandler.png';"
+            alt="Deliverymen.co.in | Nathaniel Air Express"
+            class="footer-logo"
+          >
+        </div>
+        <p style="font-size:13px; color:#94a3b8;">Nathaniel Air Express Cargo Service Co. — Domestic & International Courier, Air Cargo & Customs Solutions.</p>
+      </div>
+      <div>
+        <h4>Shipping Tools</h4>
+        <ul>
+          <li><a href="tracking.html">Live Shipment Tracking</a></li>
+          <li><a href="volumetric.html">Volumetric Calculator</a></li>
+          <li><a href="hsn.html">HSN Code Finder</a></li>
+          <li><a href="transporter.html">Transporter ID List</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pin Code Check</h4>
+        <ul>
+          <li><a href="pincode-domestic.html">Domestic Pin Codes</a></li>
+          <li><a href="pincode-international.html">International Countries/Pins</a></li>
+          <li><a href="https://app.deliverymen.co.in" target="_blank">Client Portal Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Head Office</h4>
+        <ul>
+          <li>Building No. 225/4, Shop No 3, 4 Marla, Model Town, Sector-11, Gurugram, Haryana – 122001</li>
+          <li><i class="fas fa-phone-alt" style="color:#f5b900;"></i> +91 8181810580</li>
+          <li><i class="fas fa-envelope" style="color:#f5b900;"></i> support@deliverymen.co.in</li>
+          <li>GSTIN: 06AAWFN6687J1Z9</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Deliverymen.co.in | Nathaniel Air Express Cargo Service Co. All rights reserved.</span>
+      <span>PAN: AAWFN6687J | Company Code: CM1024</span>
+    </div>
   </footer>
 
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/918181810580" target="_blank" class="wa-float" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <a href="#top" class="top-float" title="Back to top"><i class="fas fa-chevron-up"></i></a>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Notification</div>
+
   <script>
-    function goToTracking(e) {
-      e.preventDefault();
-      var awb = document.getElementById('awbInput').value.trim();
-      if (awb) {
-        window.open('https://app.deliverymen.co.in', '_blank');
+    // Mobile Menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    menuToggle.addEventListener('click', () => {
+      mobileNav.classList.toggle('open');
+    });
+
+    // Quote Mode & Stepper
+    let currentMode = 'International';
+    let currentStep = 1;
+
+    function setMode(btn, mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      showToast('Mode selected: ' + mode);
+    }
+
+    function updateStepUI() {
+      document.querySelectorAll('.q-step').forEach((el, idx) => {
+        el.classList.toggle('active', idx + 1 === currentStep);
+      });
+      for (let i = 1; i <= 3; i++) {
+        const ind = document.getElementById('stepInd' + i);
+        ind.classList.remove('active', 'done');
+        if (i < currentStep) ind.classList.add('done');
+        if (i === currentStep) ind.classList.add('active');
+      }
+      document.getElementById('prevBtn').style.display = currentStep === 1 ? 'none' : 'inline-flex';
+      document.getElementById('nextBtn').style.display = currentStep === 3 ? 'none' : 'inline-flex';
+      document.getElementById('submitBtn').style.display = currentStep === 3 ? 'inline-flex' : 'none';
+    }
+
+    function validateStep(step) {
+      if (step === 1) {
+        const name = document.getElementById('qName').value.trim();
+        const phone = document.getElementById('qPhone').value.trim();
+        if (!name || !phone) {
+          showToast('Please enter your Name and Phone number.');
+          return false;
+        }
+      }
+      if (step === 2) {
+        const dest = document.getElementById('qDest').value.trim();
+        if (!dest) {
+          showToast('Please enter Destination City / Country.');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function nextStep() {
+      if (!validateStep(currentStep)) return;
+      if (currentStep < 3) {
+        currentStep++;
+        updateStepUI();
       }
     }
-  </script>
 
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI();
+      }
+    }
+
+    function goStep(step) {
+      if (step > currentStep) {
+        for (let s = currentStep; s < step; s++) {
+          if (!validateStep(s)) return;
+        }
+      }
+      currentStep = step;
+      updateStepUI();
+    }
+
+    // Tracking Redirect
+    function goTrack(e) {
+      e.preventDefault();
+      const awb = document.getElementById('heroAwb').value.trim();
+      if (awb) {
+        window.location.href = 'tracking.html?awb=' + encodeURIComponent(awb);
+      }
+    }
+
+    // WhatsApp Quote Submit
+    function sendQuoteWhatsApp(e) {
+      e.preventDefault();
+      if (!validateStep(1)) { goStep(1); return; }
+      if (!validateStep(2)) { goStep(2); return; }
+      const weight = document.getElementById('qWeight').value.trim();
+      if (!weight) { showToast('Please enter Approx Weight in KG.'); return; }
+
+      const name = document.getElementById('qName').value.trim();
+      const phone = document.getElementById('qPhone').value.trim();
+      const email = document.getElementById('qEmail').value.trim();
+      const origin = document.getElementById('qOrigin').value.trim();
+      const dest = document.getElementById('qDest').value.trim();
+      const priority = document.getElementById('qPriority').value;
+      const pickup = document.getElementById('qPickup').value;
+      const type = document.getElementById('qType').value;
+      const dims = document.getElementById('qDims').value.trim() || 'N/A';
+      const value = document.getElementById('qValue').value.trim() || 'N/A';
+
+      const msg =
+        `Hello Nathaniel Air Express, I need a *${currentMode}* Freight Quote:%0A` +
+        `• Name: ${encodeURIComponent(name)}%0A` +
+        `• Phone: ${encodeURIComponent(phone)}%0A` +
+        `• Email: ${encodeURIComponent(email || 'N/A')}%0A` +
+        `• Origin: ${encodeURIComponent(origin || 'Gurugram')}%0A` +
+        `• Destination: ${encodeURIComponent(dest)}%0A` +
+        `• Service: ${encodeURIComponent(priority)}%0A` +
+        `• Pickup: ${encodeURIComponent(pickup)}%0A` +
+        `• Weight: ${encodeURIComponent(weight)} KG%0A` +
+        `• Type: ${encodeURIComponent(type)}%0A` +
+        `• Dimensions: ${encodeURIComponent(dims)}%0A` +
+        `• Declared Value: ${encodeURIComponent(value)}`;
+
+      window.open(`https://wa.me/918181810580?text=${msg}`, '_blank');
+    }
+
+    // Toast helper
+    let toastTimer;
+    function showToast(text) {
+      const t = document.getElementById('toast');
+      t.textContent = text;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Set today's date default
+    document.getElementById('qDate').valueAsDate = new Date();
+  </script>
 </body>
 </html>
