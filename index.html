@@ -4,1922 +4,640 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Deliverymen.co.in | Nathaniel Air Express Cargo Service Co.</title>
-  <meta name="description" content="Nathaniel Air Express Cargo Service Co. — Global Logistics, Air Freight, Express Courier, Live AWB Tracking & Customs Solutions from Gurugram to 220+ countries." />
-
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-  <!-- Leaflet Map + Ant Path -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.3.0/dist/leaflet-ant-path.js"></script>
-
   <style>
     :root {
       --navy: #010d1a;
-      --navy-2: #081629;
       --red: #e60000;
       --red-dark: #b91c1c;
       --gold: #f5b900;
-      --gold-dark: #d9a300;
-      --blue: #0166CC;
-      --green: #22c55e;
       --slate: #475569;
-      --bg: #f4f7fb;
-      --white: #ffffff;
-      --border: rgba(15, 23, 42, 0.08);
-      --shadow-sm: 0 8px 24px rgba(3, 11, 23, 0.06);
-      --shadow-lg: 0 24px 60px rgba(3, 11, 23, 0.14);
+      --border: #e5e7eb;
+      --bg: #f8fafc;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg);
-      color: #0f172a;
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { text-decoration: none; color: inherit; }
-    ul { list-style: none; }
-    img { max-width: 100%; display: block; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #111827; background: #fff; line-height: 1.6; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; cursor: pointer; }
 
-    .container {
-      width: 100%;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    /* ===== TOPBAR ===== */
+    .topbar { background: #010d1a; color: #cbd5e1; font-size: 12px; padding: 8px 4%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .topbar i { color: var(--gold); margin-right: 4px; }
 
-    /* Top Bar */
-    .topbar {
-      background: #00060d;
-      color: #cbd5e1;
-      font-size: 12px;
-      padding: 9px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-    .topbar-inner {
+    /* ===== CLEAN WHITE STICKY HEADER ===== */
+    header {
+      background: #ffffff;
+      height: 76px;
+      padding: 0 0 0 4%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .topbar i { color: var(--gold); margin-right: 5px; }
-    .topbar .divider { margin: 0 10px; opacity: 0.3; }
-
-    /* Header */
-    header {
-      background: rgba(1, 13, 26, 0.97);
-      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 1000;
-      border-bottom: 3px solid var(--red);
-    }
-    .nav-wrap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 76px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-logo {
-      height: 48px;
-      width: auto;
-      max-width: 240px;
-      object-fit: contain;
-    }
-    .footer-logo {
-      height: 46px;
-      width: auto;
-      max-width: 230px;
-      object-fit: contain;
-    }
-    nav.desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-    nav.desktop-nav a {
-      color: #e2e8f0;
-      font-size: 13px;
-      font-weight: 600;
-      transition: 0.2s;
-      white-space: nowrap;
-    }
-    nav.desktop-nav a:hover { color: var(--gold); }
-    .btn-portal {
-      background: var(--red);
-      color: #fff !important;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      box-shadow: 0 6px 15px rgba(230,0,0,0.3);
-      transition: 0.25s;
-    }
-    .btn-portal:hover { background: var(--red-dark); transform: translateY(-1px); }
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    /* Mobile Nav */
-    .mobile-nav {
-      display: none;
-      background: #010d1a;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding: 16px 24px 24px;
-    }
-    .mobile-nav.open { display: block; }
-    .mobile-nav a {
-      display: block;
-      color: #e2e8f0;
-      padding: 11px 0;
-      font-size: 14px;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(230, 0, 0, 0.22), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(245, 185, 0, 0.14), transparent 45%),
-        linear-gradient(135deg, #020812 0%, #071a32 55%, #160607 100%);
-      color: #fff;
-      padding: 72px 0 106px;
-      text-align: center;
-      overflow: hidden;
-    }
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(230,0,0,0.18);
-      border: 1px solid rgba(230,0,0,0.55);
-      color: #fecaca;
-      padding: 7px 18px;
-      border-radius: 50px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.5rem);
-      font-weight: 900;
-      line-height: 1.12;
-      max-width: 960px;
-      margin: 0 auto 18px;
-      letter-spacing: -1px;
-    }
-    .hero h1 span { color: #ff1e1e; }
-    .hero p {
-      color: #cbd5e1;
-      max-width: 720px;
-      margin: 0 auto 32px;
-      font-size: 1.05rem;
-    }
-    .hero-track {
-      max-width: 640px;
-      margin: 0 auto 24px;
-      background: #fff;
-      padding: 8px;
-      border-radius: 14px;
-      display: flex;
-      gap: 8px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    }
-    .hero-track input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #0f172a;
-      font-family: inherit;
-      border-radius: 8px;
-    }
-    .hero-track button {
-      background: var(--red);
-      color: #fff;
-      border: none;
-      padding: 14px 26px;
-      border-radius: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      cursor: pointer;
-      font-size: 13px;
-      letter-spacing: 0.5px;
-      font-family: inherit;
-      white-space: nowrap;
-      transition: 0.2s;
-    }
-    .hero-track button:hover { background: var(--red-dark); }
-
-    .quick-tools {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 20px;
-    }
-    .tool-pill {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #f8fafc;
-      padding: 9px 16px;
-      border-radius: 50px;
-      font-size: 12px;
-      font-weight: 600;
-      transition: 0.25s;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-    }
-    .tool-pill:hover {
-      background: var(--gold);
-      color: #010d1a;
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-
-    /* Live Tracking Dashboard Section */
-    .tracking-shell {
-      max-width: 1220px;
-      margin: -58px auto 64px;
-      padding: 0 20px;
-      position: relative;
-      z-index: 20;
-    }
-    .tracking-card {
-      background: #fff;
-      border-radius: 24px;
-      box-shadow: 0 24px 70px rgba(1, 13, 26, 0.16);
-      overflow: hidden;
-      border: 1px solid rgba(15,23,42,0.08);
-    }
-    .tracking-top {
-      background: #fff;
-      padding: 28px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .tracking-top-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 260px;
-    }
-    .tracking-input {
-      flex: 1;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 13px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
-      font-family: inherit;
-      text-transform: uppercase;
-    }
-    .tracking-input:focus { border-color: var(--red); }
-    .tracking-demo-btn {
-      background: #f1f5f9;
-      color: #334155;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .tracking-demo-btn:hover { background: #e2e8f0; }
-
-    /* Tracking Hidden until active */
-    #status-bar-v143, .grid-intel, .n-progress-v143, #v143Map, .log-area { display: none; }
-    .data-active #status-bar-v143 { display: flex; }
-    .data-active .grid-intel { display: grid; }
-    .data-active .n-progress-v143 { display: block; }
-    .data-active #v143Map { display: block; }
-    .data-active .log-area { display: block; }
-
-    #status-bar-v143 {
-      background: #fff;
-      padding: 24px 32px;
-      border-bottom: 1px solid #eee;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .ship-tag {
-      display: inline-block;
-      background: #000;
-      color: #fff;
-      padding: 4px 12px;
-      font-size: 10px;
-      font-weight: 900;
-      text-transform: uppercase;
-      border-radius: 4px;
-      letter-spacing: 0.6px;
-    }
-    .grid-intel {
-      grid-template-columns: repeat(4, 1fr);
-      width: 100%;
-      background: #fff;
-      border-bottom: 1px solid #eee;
-    }
-    .box-intel {
-      padding: 24px 20px;
-      border-right: 1px solid #eee;
-      text-align: center;
-    }
-    .box-intel:last-child { border-right: none; }
-    .box-intel span {
-      color: var(--red);
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .box-intel h4 {
-      font-size: 14px;
-      font-weight: 800;
-      margin: 0;
-      color: #010d1a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .f-img { height: 15px; border-radius: 2px; border: 1px solid #eee; }
-
-    .n-progress-v143 {
-      width: 100%;
-      background: #f9fbff;
-      padding: 54px 40px 64px;
-      border-bottom: 1px solid #eee;
-    }
-    .pg-track {
-      height: 4px;
-      width: 100%;
-      background: #e2e8f0;
-      position: relative;
-      border-radius: 10px;
-    }
-    .pg-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--blue);
-      border-radius: 10px;
-      transition: 1.2s ease;
-    }
-    .pg-nodes {
-      display: flex;
-      justify-content: space-between;
-      margin-top: -15px;
-      position: relative;
-    }
-    .node {
-      width: 30px;
-      height: 30px;
-      background: #fff;
-      border: 4px solid #e2e8f0;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #94a3b8;
-      font-size: 11px;
-      transition: 0.4s;
-      z-index: 2;
-      position: relative;
-    }
-    .node.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-      box-shadow: 0 0 15px rgba(1, 102, 204, 0.35);
-    }
-    .node-label {
-      position: absolute;
-      top: 34px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 8.5px;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: #94a3b8;
-      white-space: nowrap;
-    }
-    .node.active .node-label { color: #010d1a; }
-
-    #v143Map {
-      height: 420px;
-      width: 100% !important;
-      background: #e5e3df;
-      border-top: 1px solid #eee;
-      z-index: 1;
-    }
-    .log-area {
-      padding: 40px 32px 54px;
-      background: #f9fbff;
-    }
-    .glass-log {
-      background: #fff;
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 15px 45px rgba(0,0,0,0.05);
-    }
-    .row-log {
-      border-left: 2px solid #e2e8f0;
-      padding: 0 0 30px 28px;
-      position: relative;
-      margin-left: 14px;
-    }
-    .row-log:last-child { padding-bottom: 0; }
-    .dot-log {
-      position: absolute;
-      left: -10px;
-      top: 2px;
-      width: 18px;
-      height: 18px;
-      background: #fff;
-      border: 4px solid #e2e8f0;
-      border-radius: 50%;
-    }
-    .latest .dot-log {
-      background: var(--red);
-      border-color: var(--red);
-    }
-    .row-log h4 { font-size: 14.5px; font-weight: 800; color: #010d1a; margin-bottom: 3px; }
-    .row-log p { font-size: 12.5px; color: #64748b; margin: 0; }
-
-    /* Carrier Bar */
-    .carrier-bar {
-      background: #fff;
       border-bottom: 1px solid var(--border);
-      padding: 18px 0;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.05);
     }
-    .carrier-track {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: 0.6px;
+    .logo img { height: 48px; display: block; object-fit: contain; }
+    .nav-wrap { display: flex; align-items: center; height: 100%; }
+    .nav-list { list-style: none; display: flex; align-items: center; height: 100%; }
+    .nav-item { position: relative; height: 100%; display: flex; align-items: center; }
+    .nav-link {
+      height: 100%; padding: 0 18px; display: flex; align-items: center;
+      font-size: 14px; font-weight: 700; color: #111827;
+      border-top: 4px solid transparent; transition: 0.2s; white-space: nowrap;
     }
-    .carrier-track span {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-transform: uppercase;
-      color: #334155;
+    .nav-item:hover > .nav-link, .nav-item.active > .nav-link { border-top-color: var(--gold); color: #000; }
+    .dropdown {
+      position: absolute; top: 100%; left: 0; min-width: 245px; background: #fff;
+      border-top: 2px solid var(--border); box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+      padding: 10px 0; opacity: 0; visibility: hidden; transform: translateY(8px); transition: 0.2s ease; z-index: 1001;
     }
-    .carrier-track i { color: var(--red); }
+    .nav-item:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown a { display: block; padding: 11px 22px; font-size: 13.5px; font-weight: 600; color: #1f2937; transition: 0.15s; }
+    .dropdown a:hover { background: #f8fafc; color: var(--red); padding-left: 26px; }
+    .menu-toggle {
+      width: 76px; height: 76px; background: #141414; color: #fff; border: none;
+      display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; margin-left: 12px;
+    }
+    .menu-toggle:hover { background: var(--red); }
 
-    /* 4 Freight Modes */
-    .freight-strip {
-      max-width: 1220px;
-      margin: 56px auto 64px;
-      background: #e8ebe6;
-      border-radius: 18px;
-      padding: 44px 38px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 28px;
-      box-shadow: 0 22px 55px rgba(3, 11, 23, 0.08);
+    /* Mobile Drawer */
+    .mobile-drawer { display: none; position: fixed; top: 76px; right: 0; width: 290px; max-width: 100%; height: calc(100vh - 76px); background: var(--navy); color: #fff; padding: 24px; z-index: 1500; overflow-y: auto; box-shadow: -10px 0 30px rgba(0,0,0,0.25); }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a { display: block; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; font-weight: 600; }
+    .mobile-drawer a:hover { color: var(--gold); }
+
+    /* ===== VIEW SWITCHER ===== */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(115deg, rgba(1,13,26,0.92) 0%, rgba(1,13,26,0.78) 60%, rgba(185,28,28,0.65) 100%),
+                  url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff; padding: 80px 5% 110px; text-align: center;
     }
-    .freight-item { padding: 10px; transition: 0.25s; }
-    .freight-item:hover { transform: translateY(-4px); }
-    .freight-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      color: var(--navy);
-      margin-bottom: 14px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
-    }
-    .freight-item h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; color: #0f172a; }
+    .hero-badge { display: inline-block; background: rgba(245,185,0,0.18); border: 1px solid var(--gold); color: var(--gold); padding: 6px 18px; border-radius: 50px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.5rem); font-weight: 900; line-height: 1.12; max-width: 900px; margin: 0 auto 16px; }
+    .hero h1 span { color: var(--red); }
+    .hero p { color: #e2e8f0; max-width: 680px; margin: 0 auto 32px; font-size: 1.05rem; }
+    .track-bar { max-width: 600px; margin: 0 auto; background: #fff; padding: 8px; border-radius: 12px; display: flex; gap: 8px; box-shadow: 0 22px 50px rgba(0,0,0,0.35); }
+    .track-bar input { flex: 1; border: none; outline: none; padding: 14px 16px; font-size: 15px; font-weight: 700; color: #0f172a; }
+    .track-bar button { background: var(--red); color: #fff; border: none; padding: 14px 28px; border-radius: 8px; font-weight: 800; font-size: 13px; text-transform: uppercase; cursor: pointer; letter-spacing: 0.5px; }
+    .track-bar button:hover { background: var(--red-dark); }
+    .quick-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px; }
+    .pill { background: rgba(255,255,255,0.12); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.22); color: #fff; padding: 8px 16px; border-radius: 50px; font-size: 12px; font-weight: 700; transition: 0.2s; }
+    .pill:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+    /* ===== PARTNER STRIP ===== */
+    .network-strip { background: #f5f5f5; padding: 34px 5%; border-bottom: 1px solid var(--border); }
+    .network-title { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--red); text-transform: uppercase; margin-bottom: 20px; text-align: center; }
+    .partner-row { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .p-item { text-align: center; opacity: 0.65; transition: 0.2s; }
+    .p-item:hover { opacity: 1; }
+    .p-cat { display: block; font-size: 9px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .p-name { font-size: 17px; font-weight: 900; color: #1e293b; }
+
+    /* ===== 4 FREIGHT MODES ===== */
+    .freight-strip { max-width: 1180px; margin: -42px auto 60px; background: #e8e8e4; border-radius: 14px; padding: 46px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; box-shadow: 0 18px 40px rgba(0,0,0,0.08); position: relative; z-index: 10; }
+    .freight-item i { font-size: 28px; color: #0f172a; margin-bottom: 12px; }
+    .freight-item h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
     .freight-item p { font-size: 13.5px; color: #334155; }
 
-    .section-tag {
-      display: inline-block;
-      background: #fff1f2;
-      color: var(--red);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 50px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    /* Split Sections */
-    .split-section {
-      max-width: 1220px;
-      margin: 0 auto 84px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-    }
-    .split-text h2 {
-      font-size: clamp(1.75rem, 3vw, 2.3rem);
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.18;
-      margin-bottom: 16px;
-    }
-    .split-text p { color: var(--slate); font-size: 15px; margin-bottom: 24px; }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .feature-grid div {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .feature-grid i { color: var(--red); }
-
-    .btn-red {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--red);
-      color: #fff;
-      padding: 14px 28px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 12.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      transition: 0.25s;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
-
+    /* ===== SPLIT SECTION ===== */
+    .split-section { max-width: 1180px; margin: 0 auto 76px; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .split-text h2 { font-size: 2rem; font-weight: 900; color: var(--navy); line-height: 1.2; margin-bottom: 14px; }
+    .split-text p { color: var(--slate); font-size: 14.5px; margin-bottom: 20px; }
+    .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 26px; }
+    .feat-grid div { font-size: 13.5px; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .feat-grid i { color: var(--red); }
+    .btn-red { display: inline-block; background: var(--red); color: #fff; padding: 13px 28px; border-radius: 6px; font-weight: 800; font-size: 12.5px; text-transform: uppercase; border: none; cursor: pointer; }
+    .btn-red:hover { background: var(--red-dark); }
     .split-img { position: relative; }
-    .split-img img {
-      width: 100%;
-      border-radius: 14px;
-      box-shadow: 16px 16px 0 var(--navy);
-      object-fit: cover;
-      max-height: 380px;
-    }
-    .stat-badge {
-      position: absolute;
-      bottom: -20px;
-      left: -18px;
-      background: var(--red);
-      color: #fff;
-      padding: 16px 26px;
-      border-radius: 10px;
-      text-align: center;
-    }
+    .split-img img { width: 100%; border-radius: 12px; box-shadow: 14px 14px 0 var(--navy); display: block; object-fit: cover; max-height: 360px; }
+    .stat-badge { position: absolute; bottom: -16px; left: -16px; background: var(--red); color: #fff; padding: 16px 26px; border-radius: 8px; text-align: center; box-shadow: 0 12px 25px rgba(230,0,0,0.35); }
     .stat-badge strong { display: block; font-size: 28px; font-weight: 900; line-height: 1; }
     .stat-badge span { font-size: 11px; font-weight: 700; text-transform: uppercase; }
 
-    /* Tools Hub Section */
-    .tools-section {
-      max-width: 1220px;
-      margin: 0 auto 84px;
-      padding: 0 24px;
-    }
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-      margin-top: 26px;
-    }
-    .tool-box {
-      background: #fff;
-      border-radius: 16px;
-      padding: 26px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-    }
-    .tool-box h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .tool-box h3 i { color: var(--red); }
-    .tool-box input, .tool-box select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 8px;
-      font-size: 13.5px;
-      margin-bottom: 10px;
-      outline: none;
-      font-family: inherit;
-    }
-    .tool-box input:focus, .tool-box select:focus { border-color: var(--red); }
-    .tool-result {
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-      margin-top: 10px;
-      border-left: 3px solid var(--red);
-    }
+    /* ===== QUOTE MATRIX ===== */
+    .quote-section { max-width: 1180px; margin: 0 auto 80px; padding: 0 20px; display: grid; grid-template-columns: 350px 1fr; gap: 30px; align-items: start; }
+    .quote-info { background: #fff; padding: 34px; border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,0.06); border: 1px solid var(--border); }
+    .quote-info h2 { font-size: 1.7rem; font-weight: 900; color: var(--navy); line-height: 1.2; margin: 12px 0; }
+    .hotline-card { border-left: 4px solid var(--red); background: #f8fafc; padding: 16px; border-radius: 8px; margin-top: 20px; }
+    .hotline-card span { font-size: 10px; font-weight: 800; color: var(--red); text-transform: uppercase; }
+    .hotline-card strong { display: block; font-size: 22px; font-weight: 900; color: var(--navy); }
+    .quote-widget { background: #fff; padding: 34px; border-radius: 16px; box-shadow: 0 16px 45px rgba(0,0,0,0.08); border: 1px solid var(--border); }
+    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: #f1f5f9; padding: 6px; border-radius: 10px; margin-bottom: 22px; }
+    .mode-tab { border: none; background: transparent; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; color: #334155; }
+    .mode-tab.active { background: var(--gold); color: var(--navy); }
+    .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .q-field label { display: block; font-size: 10px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
+    .q-field input, .q-field select { width: 100%; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 14px; outline: none; font-family: inherit; }
+    .q-field input:focus { border-color: var(--red); }
+    .btn-gold { background: var(--gold); color: var(--navy); border: none; padding: 13px 26px; border-radius: 8px; font-weight: 800; font-size: 12.5px; text-transform: uppercase; cursor: pointer; }
 
-    /* Quote Matrix */
-    .quote-section {
-      max-width: 1220px;
-      margin: 0 auto 90px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 370px 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-    .quote-info {
-      background: #fff;
-      padding: 36px;
-      border-radius: 20px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-    }
-    .quote-info h2 {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-    .quote-info p { font-size: 13.5px; color: var(--slate); margin-bottom: 24px; }
-    .hotline-card {
-      border-left: 4px solid var(--red);
-      background: #f8fafc;
-      padding: 20px;
-      border-radius: 10px;
-    }
-    .hotline-card span { font-size: 10.5px; font-weight: 800; color: var(--red); letter-spacing: 1px; text-transform: uppercase; display: block; }
-    .hotline-card strong { display: block; font-size: 22px; font-weight: 900; color: var(--navy); margin: 5px 0 2px; }
-    .hotline-card small { color: #64748b; font-size: 12px; }
-
-    .quote-widget {
-      background: #fff;
-      padding: 36px;
-      border-radius: 20px;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border);
-    }
-    .mode-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 6px;
-      border-radius: 12px;
-      margin-bottom: 24px;
-    }
-    .mode-tab {
-      border: none;
-      background: transparent;
-      padding: 12px 8px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 11.5px;
-      cursor: pointer;
-      color: #334155;
-      font-family: inherit;
-    }
-    .mode-tab.active { background: var(--gold); color: #010d1a; }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 10px 16px;
-      border-radius: 10px;
-      margin-bottom: 24px;
-      gap: 8px;
-    }
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #94a3b8;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-    }
-    .step-item.active { color: #0f172a; }
-    .step-item.active .step-num { background: var(--red); }
-    .step-item.done .step-num { background: var(--green); }
-    .step-line { flex: 1; height: 2px; background: #e2e8f0; }
-
-    .q-step { display: none; }
-    .q-step.active { display: block; }
-    .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-    .q-field label { display: block; font-size: 10.5px; font-weight: 800; color: #64748b; text-transform: uppercase; margin-bottom: 6px; }
-    .q-field input, .q-field select {
-      width: 100%;
-      padding: 13px 14px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 9px;
-      font-size: 14px;
-      outline: none;
-      font-family: inherit;
-    }
-    .q-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: flex-end;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid #f1f5f9;
-    }
-    .btn-outline {
-      background: #fff;
-      color: #334155;
-      border: 1.5px solid #cbd5e1;
-      padding: 13px 22px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-gold {
-      background: var(--gold);
-      color: #010d1a;
-      border: none;
-      padding: 13px 24px;
-      border-radius: 8px;
-      font-weight: 900;
-      font-size: 12.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    /* Account Banner */
-    .account-banner {
-      background: var(--navy);
-      color: #fff;
-      text-align: center;
-      padding: 74px 0 118px;
-      border-bottom: 5px solid var(--red);
-    }
-    .account-banner h2 { font-size: clamp(1.8rem, 3.8vw, 2.7rem); font-weight: 900; margin-bottom: 12px; }
+    /* ===== BUSINESS ACCOUNT & CORPORATE HUB ===== */
+    .account-banner { background: var(--navy); color: #fff; text-align: center; padding: 68px 5% 108px; border-bottom: 5px solid var(--red); }
+    .account-banner h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-weight: 900; margin-bottom: 10px; }
     .account-banner h2 span { color: var(--red); }
-    .account-banner p { color: #cbd5e1; max-width: 620px; margin: 0 auto 28px; font-size: 15px; }
-    .account-cards {
-      max-width: 1120px;
-      margin: -68px auto 80px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-      position: relative;
-      z-index: 5;
-    }
-    .acc-card {
-      background: #fff;
-      padding: 34px 26px;
-      border-radius: 14px;
-      text-align: center;
-      box-shadow: var(--shadow-sm);
-      border-top: 3px solid transparent;
-      transition: 0.25s;
-    }
-    .acc-card:hover { border-top-color: var(--red); transform: translateY(-5px); }
-    .acc-card i { font-size: 26px; color: var(--navy); margin-bottom: 14px; }
-    .acc-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .acc-card p { font-size: 13.5px; color: var(--slate); }
+    .account-cards { max-width: 1080px; margin: -62px auto 70px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .acc-card { background: #fff; padding: 32px 24px; border-radius: 10px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.08); border-top: 3px solid transparent; }
+    .acc-card:hover { border-top-color: var(--red); }
+    .acc-card i { font-size: 26px; color: var(--navy); margin-bottom: 12px; }
 
-    /* Corporate Hub */
-    .corp-section { background: #56697f; color: #fff; padding: 76px 0; margin-bottom: 80px; }
-    .corp-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: 400px 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    .corp-left h2 { font-size: 2.1rem; font-weight: 900; color: var(--navy); line-height: 1.18; margin-bottom: 14px; }
-    .corp-left h2 span { color: var(--red); }
-    .corp-left p { color: #f1f5f9; font-size: 14.5px; margin-bottom: 24px; }
-    .btn-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--navy);
-      color: #fff;
-      padding: 14px 26px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
-    .corp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .corp-card {
-      background: #fff;
-      color: #0f172a;
-      padding: 26px;
-      border-radius: 12px;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
-    }
-    .corp-card i { color: var(--red); font-size: 20px; margin-bottom: 10px; }
-    .corp-card h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; }
-    .corp-card p { font-size: 12.5px; color: var(--slate); }
+    /* ===== TRACKING VIEW ===== */
+    .trk-hero { background: var(--navy); color: #fff; padding: 50px 5% 95px; text-align: center; border-bottom: 6px solid var(--red); }
+    .trk-box { background: #fff; max-width: 780px; width: 92%; margin: -48px auto 30px; padding: 30px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.12); display: flex; gap: 12px; flex-wrap: wrap; }
+    .trk-box input { flex: 1; min-width: 220px; padding: 14px 18px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 16px; font-weight: 700; outline: none; }
+    .trk-box input:focus { border-color: var(--red); }
+    #trkResult { display: none; max-width: 1180px; margin: 0 auto 60px; padding: 0 20px; }
+    .trk-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 35px rgba(0,0,0,0.06); }
+    .trk-top { padding: 24px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .ship-tag { display: inline-block; background: var(--navy); color: #fff; padding: 4px 12px; font-size: 10px; font-weight: 900; border-radius: 4px; text-transform: uppercase; margin-bottom: 4px; }
+    .trk-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); }
+    .trk-cell { padding: 22px; text-align: center; border-right: 1px solid var(--border); }
+    .trk-cell span { display: block; font-size: 10px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+    .trk-cell h4 { font-size: 14px; font-weight: 800; color: var(--navy); }
+    #trkMap { height: 400px; width: 100%; background: #e5e3df; }
+    .trk-log { padding: 30px; background: #f8fafc; }
+    .log-row { border-left: 3px solid #cbd5e1; padding: 0 0 24px 26px; position: relative; margin-left: 10px; }
+    .log-dot { position: absolute; left: -9px; top: 0; width: 15px; height: 15px; background: #fff; border: 3px solid #94a3b8; border-radius: 50%; }
+    .log-row.latest .log-dot { background: var(--red); border-color: var(--red); }
 
-    /* Footer */
-    footer { background: #000710; color: #cbd5e1; padding: 60px 0 26px; border-top: 4px solid var(--red); }
-    .footer-grid {
-      max-width: 1220px;
-      margin: 0 auto 40px;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 36px;
-    }
-    .footer-grid h4 { color: #fff; font-size: 13.5px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
-    .footer-grid li { margin-bottom: 9px; font-size: 13.5px; }
-    .footer-bottom {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 20px 24px 0;
-      border-top: 1px solid rgba(255,255,255,0.1);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: #94a3b8;
-    }
+    /* ===== TOOLS CONTAINER (Volumetric, HSN, Transporter, Pins) ===== */
+    .tool-wrap { max-width: 1140px; width: 94%; margin: 40px auto 70px; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.07); border: 1px solid var(--border); }
+    .tool-head { background: var(--navy); color: #fff; padding: 20px 28px; border-bottom: 4px solid var(--red); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .tool-head h2 { font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+    .tool-body { padding: 32px; }
+    .vol-grid { display: grid; grid-template-columns: 1fr 320px; gap: 30px; }
+    .box-row { background: #f8fafc; padding: 16px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px; position: relative; }
+    .box-inputs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .box-inputs input { width: 100%; padding: 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; text-align: center; font-weight: 800; }
+    .res-box { background: var(--navy); color: #fff; padding: 30px; border-radius: 14px; text-align: center; height: fit-content; }
+    .res-wt { font-size: 40px; font-weight: 900; color: var(--red); font-family: monospace; display: block; margin: 12px 0; }
+    .hsn-input { width: 100%; padding: 14px 18px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; }
+    .hsn-input:focus { border-color: var(--red); }
+    #hsnSug { border: 1px solid var(--border); border-radius: 10px; max-height: 280px; overflow-y: auto; margin-top: 6px; display: none; }
+    .sug-item { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; cursor: pointer; font-size: 13.5px; }
+    .sug-item:hover { background: #fff5f5; }
+    .sheet-frame { width: 100%; height: 680px; border: none; display: block; }
 
-    /* Floating Buttons & Toast */
-    .wa-float {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      background: #25d366;
-      color: #fff;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      box-shadow: 0 10px 24px rgba(37,211,102,0.45);
-      z-index: 999;
-    }
-    .top-float {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: var(--gold);
-      color: #010d1a;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      z-index: 999;
-    }
-    .toast {
-      position: fixed;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #010d1a;
-      color: #fff;
-      padding: 12px 22px;
-      border-radius: 50px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 2000;
-      opacity: 0;
-      transition: 0.3s;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    /* ===== FOOTER ===== */
+    footer { background: var(--navy); color: #cbd5e1; padding: 52px 5% 22px; border-top: 4px solid var(--red); }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-grid h4 { color: #fff; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+    .footer-grid ul { list-style: none; }
+    .footer-grid li { margin-bottom: 8px; font-size: 13.5px; }
+    .footer-grid a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1180px; margin: 18px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: #94a3b8; }
+
+    .wa-float { position: fixed; bottom: 22px; left: 22px; background: #25d366; color: #fff; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 8px 20px rgba(37,211,102,0.4); z-index: 999; }
 
     @media (max-width: 960px) {
-      nav.desktop-nav { display: none; }
-      .menu-toggle { display: block; }
-      .split-section, .quote-section, .corp-inner { grid-template-columns: 1fr; gap: 36px; }
-      .grid-intel { grid-template-columns: 1fr 1fr; }
-      .box-intel:nth-child(2) { border-right: none; }
-      .q-grid, .corp-grid, .feature-grid { grid-template-columns: 1fr; }
-      .hero-track { flex-direction: column; }
-      .hero-track button { width: 100%; }
-      .mode-tabs { grid-template-columns: 1fr; }
-      .pg-nodes { overflow-x: auto; gap: 12px; padding-bottom: 10px; }
-      .brand-logo { height: 38px; max-width: 185px; }
-      .tracking-top { padding: 20px; }
-      .log-area { padding: 24px 16px; }
-      .glass-log { padding: 22px; }
+      .nav-list { display: none; }
+      header { padding: 0 0 0 18px; }
+      .split-section, .quote-section, .vol-grid { grid-template-columns: 1fr; }
+      .q-grid, .trk-grid { grid-template-columns: 1fr 1fr; }
+      .track-bar { flex-direction: column; }
     }
+    @media (max-width: 560px) { .q-grid, .trk-grid, .box-inputs { grid-template-columns: 1fr; } }
   </style>
 </head>
-<body id="top">
+<body>
 
-  <!-- Top Bar -->
   <div class="topbar">
-    <div class="container topbar-inner">
-      <div>
-        <i class="fas fa-phone-alt"></i> +91 8181810580
-        <span class="divider">|</span>
-        <i class="fas fa-envelope"></i> support@deliverymen.co.in
-      </div>
-      <div>
-        GSTIN: <strong>06AAWFN6687J1Z9</strong>
-        <span class="divider">|</span>
-        Gurugram, Haryana
-      </div>
-    </div>
+    <div><i class="fas fa-phone-alt"></i> +91 8181810580 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> support@deliverymen.co.in</div>
+    <div>GSTIN: <strong>06AAWFN6687J1Z9</strong> &nbsp;|&nbsp; Gurugram, Haryana</div>
   </div>
 
-  <!-- Header -->
   <header>
-    <div class="container nav-wrap">
-      <a href="#top" class="brand">
-        <img
-          src="https://deliverymen.co.in/wp-content/uploads/2026/04/output-onlinepngtools-light.png"
-          onerror="this.onerror=null;this.src='DMImages/Logo/logo/ImageHandler.png';"
-          alt="Deliverymen.co.in"
-          class="brand-logo"
-        >
-      </a>
+    <a onclick="showView('home')" class="logo">
+      <img src="DMImages/Logo/logo/output-onlinepngtools-light.png" alt="Deliverymen.co.in">
+    </a>
 
-      <nav class="desktop-nav">
-        <a href="#live-tracking">Track AWB</a>
-        <a href="#tools-hub">Shipping Tools</a>
-        <a href="#quote">Rate Quote</a>
-        <a href="#corporate">Corporate</a>
-        <a href="#contact">Contact</a>
-        <a href="https://app.deliverymen.co.in" target="_blank" class="btn-portal">Client Portal</a>
-      </nav>
+    <div class="nav-wrap">
+      <ul class="nav-list">
+        <li class="nav-item active" id="nav-home"><a onclick="showView('home')" class="nav-link">Home</a></li>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+        <li class="nav-item">
+          <a class="nav-link">Services</a>
+          <div class="dropdown">
+            <a onclick="showView('home'); setTimeout(()=>document.getElementById('services-sec').scrollIntoView(),100)">Our Services</a>
+            <a onclick="showView('home'); setTimeout(()=>document.getElementById('quote-sec').scrollIntoView(),100)">Instant Quote</a>
+            <a onclick="showView('home'); setTimeout(()=>document.getElementById('hub-sec').scrollIntoView(),100)">Global Air Freight</a>
+          </div>
+        </li>
+
+        <li class="nav-item" id="nav-tools">
+          <a class="nav-link">Smart Tools</a>
+          <div class="dropdown">
+            <a onclick="showView('volumetric')">Volumetric Weight Calculator</a>
+            <a onclick="showView('hsn')">HSN / HS Code Finder</a>
+            <a onclick="showView('transporter')">Transporter ID Directory</a>
+            <a onclick="showView('pin-dom')">Domestic Pin Code Checker</a>
+            <a onclick="showView('pin-int')">International Pin Code Checker</a>
+          </div>
+        </li>
+
+        <li class="nav-item" id="nav-track"><a onclick="showView('track')" class="nav-link">Track &amp; Trace</a></li>
+
+        <li class="nav-item">
+          <a class="nav-link">Client Access</a>
+          <div class="dropdown" style="left:auto; right:0;">
+            <a href="https://app.deliverymen.co.in" target="_blank">DeliveryMen Client Portal</a>
+            <a href="https://wa.me/918181810580?text=Need%20QuickPay%20Link" target="_blank">DeliveryMen QuickPay</a>
+            <a href="mailto:support@deliverymen.co.in">DeliveryMen MailBox</a>
+          </div>
+        </li>
+      </ul>
+
+      <button class="menu-toggle" onclick="document.getElementById('mDrawer').classList.toggle('open')">
         <i class="fas fa-bars"></i>
       </button>
     </div>
-
-    <div class="mobile-nav" id="mobileNav">
-      <a href="#live-tracking" onclick="closeMobile()">Live AWB Tracking</a>
-      <a href="#tools-hub" onclick="closeMobile()">Volumetric Calc & HSN Finder</a>
-      <a href="#tools-hub" onclick="closeMobile()">Pin Code Lookup</a>
-      <a href="#quote" onclick="closeMobile()">Instant Freight Quote</a>
-      <a href="#corporate" onclick="closeMobile()">Corporate Hub</a>
-      <a href="https://app.deliverymen.co.in" target="_blank" class="btn-portal">Client Portal</a>
-    </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">
-        <i class="fas fa-globe-asia"></i> Nathaniel Air Express Cargo Service Co.
-      </div>
-      <h1>Global Logistics & <span>Express Courier</span> Network</h1>
-      <p>Connecting Gurugram & India to 220+ international destinations via DHL, FedEx, UPS, Aramex, SpiceJet Cargo & our dedicated air-express network.</p>
-
-      <form class="hero-track" onsubmit="startTrackFromHero(event)">
-        <input type="text" id="heroAwb" placeholder="Enter AWB Number (e.g. DM608416)..." required>
-        <button type="submit"><i class="fas fa-search"></i> Track Shipment</button>
-      </form>
-
-      <div class="quick-tools">
-        <a href="#tools-hub" class="tool-pill"><i class="fas fa-box"></i> Volumetric Calculator</a>
-        <a href="#tools-hub" class="tool-pill"><i class="fas fa-barcode"></i> HSN Code Finder</a>
-        <a href="#tools-hub" class="tool-pill"><i class="fas fa-map-marker-alt"></i> Pincode Lookup</a>
-        <a href="#quote" class="tool-pill"><i class="fas fa-calculator"></i> Freight Quote Matrix</a>
-        <a href="#live-tracking" class="tool-pill"><i class="fas fa-satellite-dish"></i> Live Map Tracking</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE TRACKING DASHBOARD (CourierMitra API) -->
-  <section id="live-tracking" class="tracking-shell">
-    <div class="tracking-card" id="vMaster">
-      <div class="tracking-top">
-        <div class="tracking-top-left">
-          <input type="text" id="vInp" class="tracking-input" placeholder="Enter AWB Number (e.g. DM608416)" value="DM608416">
-          <button type="button" onclick="executeV143()" id="vBtn" class="btn-red">Track Shipment</button>
-          <button type="button" class="tracking-demo-btn" onclick="loadDemoTracking()">Demo: DM608416</button>
-        </div>
-        <div style="font-size:12px; color:#64748b; font-weight:700;">
-          <i class="fas fa-lock" style="color:#22c55e;"></i> CourierMitra Live API Connected (CM1024)
-        </div>
-      </div>
-
-      <!-- Status Bar -->
-      <div id="status-bar-v143">
-        <div>
-          <span id="shipTag" class="ship-tag">SHIPMENT</span>
-          <h2 id="vAwbDisp" style="font-size: 28px; font-weight: 900; margin: 4px 0 0;">---</h2>
-        </div>
-        <div style="text-align:right;">
-          <span style="font-size:9px; font-weight:900; color:#94a3b8; letter-spacing:1px;">LIVE STATUS</span>
-          <p id="vStatus" style="margin:0; font-weight:900; color:#22c55e; font-size:20px;">---</p>
-        </div>
-      </div>
-
-      <!-- 4 Intel Boxes -->
-      <div class="grid-intel">
-        <div class="box-intel"><span>Origin</span><h4 id="vO">---</h4></div>
-        <div class="box-intel"><span>Destination</span><h4 id="vD">---</h4></div>
-        <div class="box-intel"><span>Receiver / Consignee</span><h4 id="vReceiver">---</h4></div>
-        <div class="box-intel"><span>Live Location</span><h4 id="vL">---</h4></div>
-      </div>
-
-      <!-- 8-Node Progress -->
-      <div class="n-progress-v143">
-        <div class="pg-track">
-          <div id="pgFill" class="pg-fill"></div>
-          <div class="pg-nodes">
-            <div class="node" id="n1"><i class="fas fa-book"></i><span class="node-label">Booked</span></div>
-            <div class="node" id="n2"><i class="fas fa-hand-holding"></i><span class="node-label">Pickup</span></div>
-            <div class="node" id="n3"><i class="fas fa-warehouse"></i><span class="node-label">At Origin</span></div>
-            <div class="node" id="n4"><i class="fas fa-route"></i><span class="node-label">In Transit</span></div>
-            <div class="node" id="n5"><i class="fas fa-building"></i><span class="node-label">At Dest</span></div>
-            <div class="node" id="n6"><i class="fas fa-motorcycle"></i><span class="node-label">Out</span></div>
-            <div class="node" id="n7"><i class="fas fa-clock"></i><span class="node-label">Hold</span></div>
-            <div class="node" id="n8"><i class="fas fa-check-double"></i><span class="node-label">Delivered/RTO</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Map -->
-      <div id="v143Map"></div>
-
-      <!-- Timeline Log -->
-      <div class="log-area">
-        <div class="glass-log">
-          <h3 style="font-size:15px; font-weight:900; color:#010d1a; margin-bottom:20px; text-transform:uppercase; letter-spacing:0.6px;">
-            <i class="fas fa-stream" style="color:#e60000;"></i> Shipment Movement History
-          </h3>
-          <div id="vLog"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Carrier Network -->
-  <div class="carrier-bar">
-    <div class="container carrier-track">
-      <span><i class="fas fa-plane-departure"></i> DHL Express</span>
-      <span><i class="fas fa-shipping-fast"></i> FedEx</span>
-      <span><i class="fas fa-box-open"></i> UPS</span>
-      <span><i class="fas fa-globe"></i> Aramex</span>
-      <span><i class="fas fa-plane"></i> SpiceJet Cargo</span>
-      <span><i class="fas fa-truck"></i> BlueDart & Delhivery</span>
-    </div>
+  <div class="mobile-drawer" id="mDrawer">
+    <a onclick="showView('home'); toggleDrawer()">Home</a>
+    <a onclick="showView('track'); toggleDrawer()">Track &amp; Trace</a>
+    <a onclick="showView('volumetric'); toggleDrawer()">Volumetric Calculator</a>
+    <a onclick="showView('hsn'); toggleDrawer()">HSN Code Finder</a>
+    <a onclick="showView('transporter'); toggleDrawer()">Transporter ID</a>
+    <a onclick="showView('pin-dom'); toggleDrawer()">Domestic Pin Codes</a>
+    <a onclick="showView('pin-int'); toggleDrawer()">International Pin Codes</a>
+    <a href="https://app.deliverymen.co.in" target="_blank">Client Portal Login</a>
   </div>
 
-  <!-- 4 Freight Modes -->
-  <section class="freight-strip">
-    <div class="freight-item">
-      <div class="freight-icon"><i class="fas fa-ship"></i></div>
-      <h3>Ocean Freight</h3>
-      <p>Secure and cost-effective sea cargo solutions for international trade. Reliable handling of bulk shipments across global ports.</p>
-    </div>
-    <div class="freight-item">
-      <div class="freight-icon"><i class="fas fa-train"></i></div>
-      <h3>Rail Freight</h3>
-      <p>Swift and dependable cargo movement via the vast Indian Railways network, ideal for domestic long-haul logistics.</p>
-    </div>
-    <div class="freight-item">
-      <div class="freight-icon"><i class="fas fa-truck"></i></div>
-      <h3>Land Freight</h3>
-      <p>Efficient road transport and trucking services across India, providing safe door-to-door delivery for all commercial goods.</p>
-    </div>
-    <div class="freight-item">
-      <div class="freight-icon"><i class="fas fa-plane"></i></div>
-      <h3>Air Freight</h3>
-      <p>Premium air cargo services for urgent, time-sensitive shipments, ensuring your goods reach via the fastest flight routes.</p>
-    </div>
-  </section>
-
-  <!-- Global Air Freight Split -->
-  <section class="split-section">
-    <div class="split-text">
-      <span class="section-tag"><i class="fas fa-plane"></i> Priority Air Cargo</span>
-      <h2>Global Air Freight with Surgical Precision</h2>
-      <p>Nathaniel Air Express coordinates complex international air transportation for time-sensitive cargo. Connecting Gurugram to 220+ countries with priority clearance.</p>
-      <div class="feature-grid">
-        <div><i class="fas fa-check-circle"></i> 24/7 Global Tracking</div>
-        <div><i class="fas fa-check-circle"></i> Express Customs</div>
-        <div><i class="fas fa-check-circle"></i> Priority Boarding</div>
-        <div><i class="fas fa-check-circle"></i> Door-to-Door Delivery</div>
-      </div>
-      <a href="#quote" class="btn-red">Check Global Rates <i class="fas fa-arrow-right"></i></a>
-    </div>
-    <div class="split-img">
-      <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80" alt="Global Freight">
-    </div>
-  </section>
-
-  <!-- ALL-IN-ONE SHIPPING TOOLS HUB -->
-  <section id="tools-hub" class="tools-section">
-    <span class="section-tag"><i class="fas fa-tools"></i> Enterprise Utility Suite</span>
-    <h2 style="font-size:2rem; font-weight:900; color:var(--navy);">Smart Logistics Tools & Calculators</h2>
-    <p style="color:var(--slate); font-size:14.5px;">Sabhi calculators aur lookup tools ek hi jagah—bina kisi extra page ke.</p>
-
-    <div class="tools-grid">
-      <!-- 1. Volumetric Calculator -->
-      <div class="tool-box">
-        <h3><i class="fas fa-box-open"></i> Volumetric Weight Calculator</h3>
-        <div class="q-grid" style="grid-template-columns:1fr 1fr 1fr; gap:8px;">
-          <input type="number" id="volL" placeholder="L (cm)" value="40">
-          <input type="number" id="volW" placeholder="W (cm)" value="30">
-          <input type="number" id="volH" placeholder="H (cm)" value="25">
-        </div>
-        <div class="q-grid" style="grid-template-columns:1fr 1fr; gap:8px;">
-          <input type="number" id="volActual" placeholder="Actual Weight (KG)" value="2">
-          <select id="volDiv">
-            <option value="5000">Air Express (/5000)</option>
-            <option value="6000">Surface / Domestic (/6000)</option>
-          </select>
-        </div>
-        <button type="button" class="btn-gold" style="width:100%;" onclick="calcVolumetric()">Calculate Chargeable Weight</button>
-        <div class="tool-result" id="volRes">Enter dimensions & actual weight.</div>
-      </div>
-
-      <!-- 2. HSN Code Finder -->
-      <div class="tool-box">
-        <h3><i class="fas fa-barcode"></i> HSN Code Finder</h3>
-        <input type="text" id="hsnSearch" placeholder="Search product (e.g. Mobile, Garment, Tea, Machine)..." oninput="searchHSN()">
-        <div class="tool-result" id="hsnRes" style="max-height:135px; overflow-y:auto;">
-          Type above to search common Export/Import HSN codes...
-        </div>
-      </div>
-
-      <!-- 3. Domestic & International Pin Code Lookup -->
-      <div class="tool-box">
-        <h3><i class="fas fa-map-marker-alt"></i> Pin Code / Country Lookup</h3>
-        <input type="text" id="pinSearch" placeholder="Search Pin or City (e.g. 122001, Mumbai, USA)..." oninput="searchPin()">
-        <div class="tool-result" id="pinRes" style="max-height:135px; overflow-y:auto;">
-          Enter Indian PIN code or international city...
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3-Step Quote Matrix -->
-  <section id="quote" class="quote-section">
-    <div class="quote-info">
-      <span class="section-tag"><i class="fas fa-plane"></i> Global Distribution Matrix</span>
-      <h2>Request an Immediate Freight Quotation</h2>
-      <p>Input your strategic delivery markers. Our core algorithm handles route telemetry, multi-carrier pricing tables and absolute freight metrics instantly.</p>
-      <div class="hotline-card">
-        <span><i class="fas fa-phone-alt"></i> Operations Hotline Desk</span>
-        <strong>+91 8181810580</strong>
-        <small>24/7 Priority Freight Support</small>
-      </div>
-    </div>
-
-    <div class="quote-widget">
-      <div class="mode-tabs">
-        <button type="button" class="mode-tab active" onclick="setMode(this, 'International')">🌍 INTERNATIONAL</button>
-        <button type="button" class="mode-tab" onclick="setMode(this, 'Domestic Courier')">🇮🇳 DOMESTIC COURIER</button>
-        <button type="button" class="mode-tab" onclick="setMode(this, 'Airport to Airport')">✈️ AIRPORT TO AIRPORT</button>
-      </div>
-
-      <div class="stepper">
-        <div class="step-item active" id="stepInd1" onclick="goStep(1)"><span class="step-num">1</span> Profile</div>
-        <div class="step-line"></div>
-        <div class="step-item" id="stepInd2" onclick="goStep(2)"><span class="step-num">2</span> Routing</div>
-        <div class="step-line"></div>
-        <div class="step-item" id="stepInd3" onclick="goStep(3)"><span class="step-num">3</span> Cargo</div>
-      </div>
-
-      <form onsubmit="sendQuoteWhatsApp(event)">
-        <div class="q-step active" id="qStep1">
-          <div class="q-grid">
-            <div class="q-field">
-              <label>Enterprise Identity / Name</label>
-              <input type="text" id="qName" placeholder="Full Name or Company" required>
-            </div>
-            <div class="q-field">
-              <label>Contact Phone / WhatsApp</label>
-              <input type="tel" id="qPhone" placeholder="+91 XXXXX XXXXX" required>
-            </div>
-          </div>
-          <div class="q-grid">
-            <div class="q-field">
-              <label>Corporate Email</label>
-              <input type="email" id="qEmail" placeholder="name@company.com">
-            </div>
-            <div class="q-field">
-              <label>Pickup / Origin City</label>
-              <input type="text" id="qOrigin" value="Gurugram">
-            </div>
-          </div>
-        </div>
-
-        <div class="q-step" id="qStep2">
-          <div class="q-grid">
-            <div class="q-field">
-              <label>Destination Country / City</label>
-              <input type="text" id="qDest" placeholder="e.g. USA / London / Dubai / Mumbai" required>
-            </div>
-            <div class="q-field">
-              <label>Delivery Priority</label>
-              <select id="qPriority">
-                <option value="Express Priority (1-3 Days)">Express Priority (1-3 Days)</option>
-                <option value="Standard Air Freight (3-6 Days)">Standard Air Freight (3-6 Days)</option>
-                <option value="Economy / Consolidated Cargo">Economy / Consolidated Cargo</option>
-              </select>
-            </div>
-          </div>
-          <div class="q-grid">
-            <div class="q-field">
-              <label>Estimated Dispatch Date</label>
-              <input type="date" id="qDate">
-            </div>
-            <div class="q-field">
-              <label>Pickup Service Required?</label>
-              <select id="qPickup">
-                <option value="Yes - Doorstep Pickup">Yes - Doorstep Pickup</option>
-                <option value="No - Drop at Gurugram Hub">No - Drop at Gurugram Hub</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="q-step" id="qStep3">
-          <div class="q-grid">
-            <div class="q-field">
-              <label>Approx Weight (KG)</label>
-              <input type="number" step="0.1" id="qWeight" placeholder="e.g. 10.5" required>
-            </div>
-            <div class="q-field">
-              <label>Cargo Type</label>
-              <select id="qType">
-                <option value="Documents">Documents</option>
-                <option value="Commercial Parcel">Commercial Parcel</option>
-                <option value="Non-Commercial / Gift">Non-Commercial / Gift</option>
-                <option value="Heavy Air Cargo">Heavy Air Cargo</option>
-              </select>
-            </div>
-          </div>
-          <div class="q-grid">
-            <div class="q-field">
-              <label>Dimensions (L × W × H cm) — Optional</label>
-              <input type="text" id="qDims" placeholder="e.g. 40 x 30 x 25">
-            </div>
-            <div class="q-field">
-              <label>Declared Value (INR / USD) — Optional</label>
-              <input type="text" id="qValue" placeholder="e.g. 25,000 INR">
-            </div>
-          </div>
-        </div>
-
-        <div class="q-actions">
-          <button type="button" class="btn-outline" id="prevBtn" onclick="prevStep()" style="display:none;">← Back</button>
-          <button type="button" class="btn-gold" id="nextBtn" onclick="nextStep()">Continue →</button>
-          <button type="submit" class="btn-gold" id="submitBtn" style="display:none;">Generate Intelligent Route Matrix →</button>
-        </div>
+  <!-- ================= HOME VIEW ================= -->
+  <main id="view-home" class="view-section active">
+    <section class="hero">
+      <div class="hero-badge">Nathaniel Air Express Cargo Service Co.</div>
+      <h1>Global Logistics &amp; <span>Express Courier</span> Network</h1>
+      <p>Connecting Gurugram &amp; India to 220+ international destinations with DHL, FedEx, UPS, Aramex, SpiceJet Cargo &amp; express customs clearance.</p>
+      <form class="track-bar" onsubmit="heroTrack(event)">
+        <input type="text" id="heroAwb" placeholder="Enter Tracking / AWB Number (e.g. DM608416)..." required>
+        <button type="submit"><i class="fas fa-search"></i> Track Now</button>
       </form>
-    </div>
-  </section>
+      <div class="quick-pills">
+        <a onclick="showView('volumetric')" class="pill"><i class="fas fa-box"></i> Volumetric Calc</a>
+        <a onclick="showView('hsn')" class="pill"><i class="fas fa-barcode"></i> HSN Finder</a>
+        <a onclick="showView('transporter')" class="pill"><i class="fas fa-id-card"></i> Transporter ID</a>
+        <a onclick="showView('pin-dom')" class="pill"><i class="fas fa-map-marker-alt"></i> Domestic Pin</a>
+        <a onclick="showView('pin-int')" class="pill"><i class="fas fa-globe"></i> Intl Pin</a>
+      </div>
+    </section>
 
-  <!-- Business Account Banner -->
-  <section class="account-banner">
-    <div class="container">
+    <section class="freight-strip" id="services-sec">
+      <div class="freight-item"><i class="fas fa-ship"></i><h3>Ocean Freight</h3><p>Cost-effective sea cargo solutions for bulk shipments across global ports.</p></div>
+      <div class="freight-item"><i class="fas fa-train"></i><h3>Rail Freight</h3><p>Swift cargo movement via the Indian Railways network for long-haul logistics.</p></div>
+      <div class="freight-item"><i class="fas fa-truck"></i><h3>Land Freight</h3><p>Safe door-to-door road transport and commercial trucking across India.</p></div>
+      <div class="freight-item"><i class="fas fa-plane"></i><h3>Air Freight</h3><p>Priority air cargo services for urgent, time-sensitive global shipments.</p></div>
+    </section>
+
+    <section class="network-strip">
+      <div class="network-title">Reliable Logistics Network</div>
+      <div class="partner-row">
+        <div class="p-item"><span class="p-cat">International</span><span class="p-name">DHL</span></div>
+        <div class="p-item"><span class="p-cat">International</span><span class="p-name">FedEx</span></div>
+        <div class="p-item"><span class="p-cat">International</span><span class="p-name">UPS</span></div>
+        <div class="p-item"><span class="p-cat">Domestic</span><span class="p-name">BLUE DART</span></div>
+        <div class="p-item"><span class="p-cat">Domestic</span><span class="p-name">DELHIVERY</span></div>
+        <div class="p-item"><span class="p-cat">Air Cargo</span><span class="p-name">Emirates SkyCargo</span></div>
+        <div class="p-item"><span class="p-cat">Air Cargo</span><span class="p-name">AIR INDIA</span></div>
+      </div>
+    </section>
+
+    <section class="split-section" style="margin-top:70px;" id="hub-sec">
+      <div class="split-text">
+        <h2>Global Air Freight with Surgical Precision</h2>
+        <p>Nathaniel Air Express coordinates complex international air transportation for time-sensitive cargo. Connecting Gurugram to 220+ countries with priority clearance.</p>
+        <div class="feat-grid">
+          <div><i class="fas fa-check-circle"></i> 24/7 Global Tracking</div>
+          <div><i class="fas fa-check-circle"></i> Express Customs</div>
+          <div><i class="fas fa-check-circle"></i> Priority Boarding</div>
+          <div><i class="fas fa-check-circle"></i> Door-to-Door Delivery</div>
+        </div>
+        <button class="btn-red" onclick="document.getElementById('quote-sec').scrollIntoView()">Check Global Rates</button>
+      </div>
+      <div class="split-img">
+        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Air Cargo">
+        <div class="stat-badge"><strong>445k+</strong><span>Delivered</span></div>
+      </div>
+    </section>
+
+    <section class="quote-section" id="quote-sec">
+      <div class="quote-info">
+        <span style="font-size:10px; font-weight:800; color:#e60000; background:#fff1f2; padding:5px 12px; border-radius:50px;">GLOBAL DISTRIBUTION MATRIX</span>
+        <h2>REQUEST AN IMMEDIATE FREIGHT QUOTATION</h2>
+        <p style="font-size:13.5px; color:#475569;">Get multi-carrier pricing tables directly on WhatsApp.</p>
+        <div class="hotline-card">
+          <span>Operations Hotline Desk</span>
+          <strong>+91 8181810580</strong>
+          <small style="color:#64748b;">24/7 Priority Support</small>
+        </div>
+      </div>
+      <div class="quote-widget">
+        <div class="mode-tabs">
+          <button type="button" class="mode-tab active" onclick="setMode(this, 'International')">🌍 INTERNATIONAL</button>
+          <button type="button" class="mode-tab" onclick="setMode(this, 'Domestic')">🇮🇳 DOMESTIC</button>
+          <button type="button" class="mode-tab" onclick="setMode(this, 'Air Cargo')">✈️ AIR CARGO</button>
+        </div>
+        <form onsubmit="sendWAQuote(event)">
+          <div class="q-grid">
+            <div class="q-field"><label>Name / Company</label><input type="text" id="qName" required placeholder="Full Name"></div>
+            <div class="q-field"><label>Phone / WhatsApp</label><input type="tel" id="qPhone" required placeholder="+91 XXXXX XXXXX"></div>
+          </div>
+          <div class="q-grid">
+            <div class="q-field"><label>Destination</label><input type="text" id="qDest" required placeholder="USA / UK / Mumbai"></div>
+            <div class="q-field"><label>Weight (KG)</label><input type="number" step="0.1" id="qWt" required placeholder="e.g. 5.5"></div>
+          </div>
+          <div style="text-align:right; margin-top:16px;">
+            <button type="submit" class="btn-gold">Get Instant Quote on WhatsApp →</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="account-banner">
       <h2>Open Your <span>Nathaniel</span> Business Account</h2>
-      <p>Start your professional logistics journey today. Scale your business with Gurugram's most reliable network and exclusive corporate privileges.</p>
-      <a href="https://app.deliverymen.co.in" target="_blank" class="btn-red">Get Started & Open Account</a>
+      <p style="color:#cbd5e1; max-width:600px; margin:0 auto 22px; font-size:14.5px;">Scale your business with Gurugram's reliable courier network and exclusive corporate privileges.</p>
+      <a href="https://app.deliverymen.co.in" target="_blank" class="btn-red">Get Started &amp; Open Account</a>
+    </section>
+    <div class="account-cards">
+      <div class="acc-card"><i class="fas fa-truck-pickup"></i><h3>Book Pickup</h3><p style="font-size:13.5px; color:#475569;">Schedule doorstep pickup in 60 seconds.</p></div>
+      <div class="acc-card"><i class="fas fa-calculator"></i><h3>Instant Quote</h3><p style="font-size:13.5px; color:#475569;">Transparent pricing for 220+ global destinations.</p></div>
+      <div class="acc-card"><i class="fas fa-briefcase"></i><h3>Corporate Edge</h3><p style="font-size:13.5px; color:#475569;">Credit cycles &amp; volume rebates for businesses.</p></div>
     </div>
-  </section>
+  </main>
 
-  <div class="account-cards">
-    <div class="acc-card">
-      <i class="fas fa-truck-pickup"></i>
-      <h3>Book Pickup</h3>
-      <p>Schedule your professional logistics pickup in 60 seconds.</p>
+  <!-- ================= TRACKING VIEW ================= -->
+  <section id="view-track" class="view-section">
+    <div class="trk-hero">
+      <h1 style="font-size:28px; font-weight:900;">LIVE SHIPMENT TRACKING</h1>
+      <p style="color:#cbd5e1; font-size:14px;">Track your AWB via CourierMitra Live API</p>
     </div>
-    <div class="acc-card">
-      <i class="fas fa-calculator"></i>
-      <h3>Instant Quote</h3>
-      <p>Transparent pricing for over 220+ global destinations.</p>
+    <div class="trk-box">
+      <input type="text" id="awbInput" placeholder="Enter AWB Number (e.g. DM608416)...">
+      <button class="btn-red" id="trkBtn" onclick="trackShipment()">Track Shipment</button>
     </div>
-    <div class="acc-card">
-      <i class="fas fa-briefcase"></i>
-      <h3>Corporate Edge</h3>
-      <p>Advanced logistics solutions for business enterprises.</p>
-    </div>
-  </div>
 
-  <!-- Corporate Hub -->
-  <section id="corporate" class="corp-section">
-    <div class="corp-inner">
-      <div class="corp-left">
-        <h2>Scale with <span>Nathaniel</span> Corporate Hub</h2>
-        <p>Designed for high-frequency shippers who demand precision, priority customs clearance, and dedicated account management.</p>
-        <a href="https://wa.me/918181810580?text=Hello%20Nathaniel%20Air%20Express%2C%20I%20want%20to%20open%20a%20Corporate%20Account." target="_blank" class="btn-dark">Send Account Request <i class="fas fa-arrow-right"></i></a>
-      </div>
-      <div class="corp-grid">
-        <div class="corp-card">
-          <i class="fas fa-percent"></i>
-          <h4>Volume Rebates</h4>
-          <p>Flat discounts based on your monthly shipping frequency and weight.</p>
+    <div id="trkResult">
+      <div class="trk-card">
+        <div class="trk-top">
+          <div><span class="ship-tag" id="tTag">SHIPMENT</span><h2 id="tAwb" style="font-size:26px; font-weight:900;">---</h2></div>
+          <div style="text-align:right;"><span style="font-size:10px; font-weight:800; color:#64748b;">LIVE STATUS</span><div id="tStatus" style="font-size:20px; font-weight:900; color:#16a34a;">---</div></div>
         </div>
-        <div class="corp-card">
-          <i class="fas fa-file-invoice-dollar"></i>
-          <h4>Priority Billing</h4>
-          <p>Weekly and monthly credit cycles to support your business cash flow.</p>
+        <div class="trk-grid">
+          <div class="trk-cell"><span>Origin</span><h4 id="tOrg">---</h4></div>
+          <div class="trk-cell"><span>Destination</span><h4 id="tDst">---</h4></div>
+          <div class="trk-cell"><span>Consignee</span><h4 id="tRec">---</h4></div>
+          <div class="trk-cell"><span>Booking Date</span><h4 id="tDate">---</h4></div>
         </div>
-        <div class="corp-card">
-          <i class="fas fa-user-tie"></i>
-          <h4>Logistics Advisor</h4>
-          <p>Dedicated personal manager to handle complex global clearances.</p>
-        </div>
-        <div class="corp-card">
-          <i class="fas fa-shield-alt"></i>
-          <h4>Alpha Security</h4>
-          <p>First-priority cargo boarding and enhanced safety for high-value goods.</p>
-        </div>
+        <div id="trkMap"></div>
+        <div class="trk-log" id="tLog"></div>
       </div>
     </div>
   </section>
 
-  <!-- Elite Logistics Hub for Gurgaon -->
-  <section class="split-section">
-    <div class="split-img">
-      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80" alt="Air Cargo Hub Gurgaon">
-      <div class="stat-badge">
-        <strong>445k+</strong>
-        <span>Delivered</span>
+  <!-- ================= VOLUMETRIC VIEW ================= -->
+  <section id="view-volumetric" class="view-section">
+    <div class="tool-wrap">
+      <div class="tool-head"><h2>Cargo Weight Intelligence Portal</h2></div>
+      <div class="tool-body vol-grid">
+        <div>
+          <label style="font-size:11px; font-weight:800; color:#64748b; text-transform:uppercase;">Transport Mode</label>
+          <select id="vMode" class="hsn-input" style="margin:8px 0 18px;">
+            <option value="5000">Domestic Air / International Express (1:5000)</option>
+            <option value="4500">E-commerce Surface (1:4500)</option>
+            <option value="4000">Surface B2B - 6KG (1:4000)</option>
+            <option value="2700">Surface B2B - 10KG (1:2700)</option>
+          </select>
+          <div id="vBoxes">
+            <div class="box-row">
+              <div class="box-inputs">
+                <div><small>L (cm)</small><input type="number" class="vL" value="0"></div>
+                <div><small>W (cm)</small><input type="number" class="vW" value="0"></div>
+                <div><small>H (cm)</small><input type="number" class="vH" value="0"></div>
+                <div><small>Actual (KG)</small><input type="number" step="0.1" class="vA" value="0"></div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:14px;">
+            <button class="btn-gold" onclick="addBox()">+ Add Box</button>
+            <button class="btn-red" onclick="calcVol()">Calculate Weight</button>
+          </div>
+        </div>
+        <div class="res-box">
+          <div style="font-size:11px; font-weight:800; letter-spacing:1.5px;">CHARGEABLE WEIGHT</div>
+          <span class="res-wt" id="vFinal">0.00 KG</span>
+          <div id="vSub" style="font-size:12px; opacity:0.75;">Enter dimensions &amp; calculate</div>
+        </div>
       </div>
-    </div>
-    <div class="split-text">
-      <span class="section-tag"><i class="fas fa-award"></i> Gurugram Headquarters</span>
-      <h2>Elite Logistics Hub for Gurgaon</h2>
-      <p>Nathaniel Air Express coordinates complex transportation through qualified professionals. We leverage a verified partner network including SpiceJet Cargo, DHL, FedEx, UPS, BlueDart & Delhivery to ensure safe, secure delivery.</p>
-      <a href="https://wa.me/918181810580" target="_blank" class="btn-red">Contact Our Experts <i class="fab fa-whatsapp"></i></a>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer id="contact">
+  <!-- ================= HSN FINDER VIEW ================= -->
+  <section id="view-hsn" class="view-section">
+    <div class="tool-wrap">
+      <div class="tool-head"><h2>HSN Master Database</h2><span style="color:var(--gold); font-size:12px; font-weight:700;">8-Digit Export / Import Lookup</span></div>
+      <div class="tool-body">
+        <input type="text" id="hsnQ" class="hsn-input" placeholder="Search by Commodity Name or HSN Code..." oninput="searchHSN(this.value)">
+        <div id="hsnSug"></div>
+        <div id="hsnOut" style="margin-top:24px; color:#64748b; text-align:center;">Type at least 2 characters to search HSN codes.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANSPORTER ID VIEW ================= -->
+  <section id="view-transporter" class="view-section">
+    <div class="tool-wrap">
+      <div class="tool-head"><h2>GST Transporter ID Directory</h2></div>
+      <iframe class="sheet-frame" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQW17N87wNXH5tc_DTk2t1Dp5CTRjxie2mWLOMJz57fshfOT4N2EJs0ytmzjj66omnSenfHbUUBlv2Z/pubhtml?widget=true&headers=false"></iframe>
+    </div>
+  </section>
+
+  <!-- ================= DOMESTIC PIN VIEW ================= -->
+  <section id="view-pin-dom" class="view-section">
+    <div class="tool-wrap">
+      <div class="tool-head"><h2>🇮🇳 Domestic Pin Code Serviceability</h2></div>
+      <iframe class="sheet-frame" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRxghGqKV4VMMR4E7gr8nSPiXsuMX4RVPHfK8_vUwJe4G6T-PXWPU_IBhycyid8lFK6Pziz8l9qhpRy/pubhtml?widget=true&headers=false"></iframe>
+    </div>
+  </section>
+
+  <!-- ================= INTERNATIONAL PIN VIEW ================= -->
+  <section id="view-pin-int" class="view-section">
+    <div class="tool-wrap">
+      <div class="tool-head"><h2>🌍 International Country &amp; Pin Code Directory</h2></div>
+      <iframe class="sheet-frame" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vReBF4MXSntmbWnswByUsBsBhqf_JIRUMs_e5FrddxwGShQm7NEAMnyT-Dg6ZoA8CmIYsOV12oXbUm-/pubhtml?widget=true&headers=false"></iframe>
+    </div>
+  </section>
+
+  <footer>
     <div class="footer-grid">
       <div>
-        <div style="margin-bottom:14px;">
-          <img
-            src="https://deliverymen.co.in/wp-content/uploads/2026/04/output-onlinepngtools-light.png"
-            onerror="this.onerror=null;this.src='DMImages/Logo/logo/ImageHandler.png';"
-            alt="Deliverymen.co.in"
-            class="footer-logo"
-          >
-        </div>
-        <p style="font-size:13px; color:#94a3b8;">Nathaniel Air Express Cargo Service Co. — Domestic & International Courier, Air Cargo & Customs Solutions.</p>
+        <img src="DMImages/Logo/logo/output-onlinepngtools-light.png" alt="Deliverymen" style="height:42px; margin-bottom:12px;">
+        <p style="font-size:13px; color:#94a3b8;">Nathaniel Air Express Cargo Service Co. — Domestic &amp; International Courier, Air Cargo &amp; Customs Clearance.</p>
       </div>
       <div>
-        <h4>Quick Actions</h4>
+        <h4>Smart Tools</h4>
         <ul>
-          <li><a href="#live-tracking">Live Shipment Tracking</a></li>
-          <li><a href="#tools-hub">Volumetric Calculator</a></li>
-          <li><a href="#tools-hub">HSN Code Finder</a></li>
-          <li><a href="#quote">Freight Quote Matrix</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Client Services</h4>
-        <ul>
-          <li><a href="https://app.deliverymen.co.in" target="_blank">Client Portal Login</a></li>
-          <li><a href="https://wa.me/918181810580" target="_blank">WhatsApp Support</a></li>
-          <li><a href="#corporate">Corporate Account</a></li>
+          <li><a onclick="showView('track')">Live Shipment Tracking</a></li>
+          <li><a onclick="showView('volumetric')">Volumetric Calculator</a></li>
+          <li><a onclick="showView('hsn')">HSN Code Finder</a></li>
+          <li><a onclick="showView('transporter')">Transporter ID List</a></li>
         </ul>
       </div>
       <div>
         <h4>Head Office</h4>
         <ul>
           <li>Building No. 225/4, Shop No 3, 4 Marla, Model Town, Sector-11, Gurugram, Haryana – 122001</li>
-          <li><i class="fas fa-phone-alt" style="color:#f5b900;"></i> +91 8181810580</li>
-          <li><i class="fas fa-envelope" style="color:#f5b900;"></i> support@deliverymen.co.in</li>
+          <li>+91 8181810580 | support@deliverymen.co.in</li>
           <li>GSTIN: 06AAWFN6687J1Z9</li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Deliverymen.co.in | Nathaniel Air Express Cargo Service Co. All rights reserved.</span>
-      <span>PAN: AAWFN6687J | Company Code: CM1024</span>
+      <span>&copy; 2026 Deliverymen.co.in | Nathaniel Air Express Cargo Service Co.</span>
+      <span>PAN: AAWFN6687J | Code: CM1024</span>
     </div>
   </footer>
 
-  <a href="https://wa.me/918181810580" target="_blank" class="wa-float" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-  <a href="#top" class="top-float" title="Back to top"><i class="fas fa-chevron-up"></i></a>
-  <div class="toast" id="toast">Notification</div>
+  <a href="https://wa.me/918181810580" target="_blank" class="wa-float"><i class="fab fa-whatsapp"></i></a>
 
   <script>
-    /* =========================================================
-       1. MOBILE MENU & TOAST
-    ========================================================= */
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileNav = document.getElementById('mobileNav');
-    menuToggle.addEventListener('click', () => mobileNav.classList.toggle('open'));
-    function closeMobile() { mobileNav.classList.remove('open'); }
+    let qMode = 'International', mapObj = null, hsnDb = [];
 
-    let toastTimer;
-    function showToast(text) {
-      const t = document.getElementById('toast');
-      t.textContent = text;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    function showView(name) {
+      document.querySelectorAll('.view-section').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + name).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (name === 'home') document.getElementById('nav-home').classList.add('active');
+      else if (name === 'track') document.getElementById('nav-track').classList.add('active');
+      else document.getElementById('nav-tools').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    /* =========================================================
-       2. COURIERMITRA LIVE TRACKING API (v143 Style + API)
-    ========================================================= */
-    const CM_API_URL = 'https://app.couriermitra.com/api/CMAPI/Tracking';
-    const CM_TOKEN = 'XvtAoaZjAIi4i58a15SAyofa7&';
-    const CM_COMPANY = 'CM1024';
-    let mapObj = null;
-
-    function startTrackFromHero(e) {
+    function toggleDrawer() { document.getElementById('mDrawer').classList.remove('open'); }
+    function setMode(btn, m) {
+      qMode = m;
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function sendWAQuote(e) {
+      e.preventDefault();
+      const msg = `Hello Nathaniel Air Express, need *${qMode}* Quote:%0A• Name: ${document.getElementById('qName').value}%0A• Phone: ${document.getElementById('qPhone').value}%0A• Dest: ${document.getElementById('qDest').value}%0A• Weight: ${document.getElementById('qWt').value} KG`;
+      window.open(`https://wa.me/918181810580?text=${msg}`, '_blank');
+    }
+    function heroTrack(e) {
       e.preventDefault();
       const awb = document.getElementById('heroAwb').value.trim();
       if (!awb) return;
-      document.getElementById('vInp').value = awb;
-      document.getElementById('live-tracking').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => executeV143(), 350);
+      document.getElementById('awbInput').value = awb;
+      showView('track');
+      trackShipment();
     }
 
-    async function callCourierMitra(awbNo) {
-      const payload = {
-        Token: CM_TOKEN,
-        Ccode: "",
-        UserCode: "",
-        AWBNo: awbNo,
-        CompanyCode: CM_COMPANY
-      };
-
-      // 1. Direct API call
+    /* ===== LIVE COURIERMITRA TRACKING VIA track.php ===== */
+    async function geocode(place) {
       try {
-        const res = await fetch(CM_API_URL, {
+        const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(place)}&limit=1`);
+        const j = await r.json();
+        if (j.length) return [parseFloat(j[0].lat), parseFloat(j[0].lon)];
+      } catch(e) {}
+      return [28.4595, 77.0266];
+    }
+    async function trackShipment() {
+      const awb = document.getElementById('awbInput').value.trim();
+      if (!awb) { alert('Please enter AWB Number'); return; }
+      const btn = document.getElementById('trkBtn');
+      btn.innerText = 'Tracking...';
+      try {
+        const res = await fetch('track.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ awb })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data && data.Status) return data;
-        }
-      } catch (err) {
-        console.warn('Direct API blocked/CORS, trying proxy...', err);
-      }
+        const data = await res.json();
+        if (data && data.Status === 'SUCCESS' && data.TrackingDetails?.length) {
+          const s = data.TrackingDetails[0];
+          document.getElementById('trkResult').style.display = 'block';
+          document.getElementById('tAwb').innerText = s.AwbNo;
+          document.getElementById('tStatus').innerText = s.PacketStatus;
+          document.getElementById('tOrg').innerText = s.Origin || '---';
+          document.getElementById('tDst').innerText = s.Destination || '---';
+          document.getElementById('tRec').innerText = s.ConsigneeName || 'CLIENT';
+          document.getElementById('tDate').innerText = s.BookingDate || '---';
 
-      // 2. CORS Proxy fallback (corsproxy.io)
-      try {
-        const proxyUrl = 'https://corsproxy.io/?url=' + encodeURIComponent(CM_API_URL);
-        const res2 = await fetch(proxyUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res2.ok) {
-          const data2 = await res2.json();
-          if (data2 && data2.Status) return data2;
-        }
-      } catch (err2) {
-        console.warn('CORS Proxy 1 failed...', err2);
-      }
+          const isDom = (s.Destination || '').toUpperCase().includes('INDIA');
+          const tag = document.getElementById('tTag');
+          tag.innerText = isDom ? 'DOMESTIC SHIPMENT' : 'INTERNATIONAL SHIPMENT';
+          tag.style.background = isDom ? '#16a34a' : '#010d1a';
 
-      // 3. Secondary CORS proxy fallback (allorigins / thingproxy style)
-      try {
-        const proxyUrl2 = 'https://api.allorigins.win/raw?url=' + encodeURIComponent(CM_API_URL);
-        const res3 = await fetch(proxyUrl2, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res3.ok) {
-          const data3 = await res3.json();
-          if (data3 && data3.Status) return data3;
-        }
-      } catch (err3) {
-        console.warn('CORS Proxy 2 failed...', err3);
-      }
+          let logHtml = '';
+          (s.TrackingHistory || []).forEach((h, i) => {
+            logHtml += `<div class="log-row ${i===0?'latest':''}"><div class="log-dot"></div><strong>${h.MovementDetail || ''}</strong><div style="font-size:12.5px; color:#64748b;">${h.Date} | ${h.Time} | ${h.Location}</div></div>`;
+          });
+          document.getElementById('tLog').innerHTML = logHtml || '<p>No movement logs yet.</p>';
 
-      throw new Error('API_UNREACHABLE');
-    }
-
-    async function getLocDetails(place) {
-      if (!place) return { coords: [28.61, 77.20], flag: '', isIndia: true };
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(place)}&addressdetails=1`);
-        const json = await res.json();
-        if (json.length > 0) {
-          const countryCode = (json[0].address && json[0].address.country_code ? json[0].address.country_code : 'in').toLowerCase();
-          return {
-            coords: [parseFloat(json[0].lat), parseFloat(json[0].lon)],
-            flag: `<img src="https://flagcdn.com/w40/${countryCode}.png" class="f-img" alt="${countryCode}">`,
-            isIndia: countryCode === 'in'
-          };
-        }
-      } catch (e) {}
-      return { coords: [28.61, 77.20], flag: '', isIndia: true };
-    }
-
-    function updateProgressBar(status) {
-      const s = (status || '').toUpperCase();
-      const nodes = [
-        document.getElementById('n1'), document.getElementById('n2'),
-        document.getElementById('n3'), document.getElementById('n4'),
-        document.getElementById('n5'), document.getElementById('n6'),
-        document.getElementById('n7'), document.getElementById('n8')
-      ];
-      nodes.forEach(n => n.classList.remove('active'));
-      let step = 1;
-      if (s.includes("DELIVERED") || s.includes("RTO")) step = 8;
-      else if (s.includes("HOLD") || s.includes("UNDELIVERED")) step = 7;
-      else if (s.includes("OUT")) step = 6;
-      else if (s.includes("DESTINATION") || s.includes("REACHED")) step = 5;
-      else if (s.includes("TRANSIT") || s.includes("SHIPPED")) step = 4;
-      else if (s.includes("ORIGIN") || s.includes("HUB")) step = 3;
-      else if (s.includes("PICKUP")) step = 2;
-      else step = 1;
-
-      document.getElementById('pgFill').style.width = ((step - 1) / 7 * 100) + "%";
-      for (let i = 0; i < step; i++) nodes[i].classList.add('active');
-    }
-
-    async function renderTrackingData(data) {
-      const s = data.TrackingDetails[0];
-      document.getElementById('vMaster').classList.add('data-active');
-      document.getElementById('vAwbDisp').innerText = s.AwbNo || '---';
-      document.getElementById('vStatus').innerText = (s.PacketStatus || 'BOOKED').toUpperCase();
-      document.getElementById('vReceiver').innerText = s.ConsigneeName || 'CLIENT';
-
-      const originData = await getLocDetails(s.Origin);
-      const destData = await getLocDetails(s.Destination);
-
-      document.getElementById('vO').innerHTML = originData.flag + ' ' + (s.Origin || '---');
-      document.getElementById('vD').innerHTML = destData.flag + ' ' + (s.Destination || '---');
-
-      const history = s.TrackingHistory || [];
-      document.getElementById('vL').innerText = history.length > 0 ? (history[0].Location || s.Origin) : (s.Origin || '---');
-
-      const isDom = originData.isIndia && destData.isIndia;
-      const tag = document.getElementById('shipTag');
-      tag.innerText = isDom ? "DOMESTIC SHIPMENT" : "INTERNATIONAL SHIPMENT";
-      tag.style.background = isDom ? "#22c55e" : "#010d1a";
-
-      updateProgressBar(s.PacketStatus);
-
-      // Map render
-      const mapEl = document.getElementById('v143Map');
-      if (mapObj) {
-        mapObj.remove();
-        mapObj = null;
-      }
-      mapObj = L.map('v143Map', { zoomControl: true, attributionControl: false, worldCopyJump: false });
-      L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
-        noWrap: true
-      }).addTo(mapObj);
-
-      const path = L.polyline.antPath([originData.coords, destData.coords], {
-        color: isDom ? "#334155" : "#ff0000",
-        weight: 3,
-        delay: 800,
-        dashArray: [10, 20]
-      }).addTo(mapObj);
-
-      L.marker(originData.coords).addTo(mapObj).bindPopup(`Origin: ${s.Origin}`);
-      L.marker(destData.coords).addTo(mapObj).bindPopup(`Destination: ${s.Destination}`);
-      mapObj.fitBounds(path.getBounds(), { padding: [60, 60] });
-
-      // Timeline log sorted latest first
-      const sorted = [...history].sort((a, b) => {
-        const da = Date.parse(a.Date + ' ' + (a.Time || '00:00')) || 0;
-        const db = Date.parse(b.Date + ' ' + (b.Time || '00:00')) || 0;
-        return db - da;
-      });
-
-      let lHtml = '';
-      sorted.forEach((l, i) => {
-        lHtml += `<div class="row-log ${i === 0 ? 'latest' : ''}">
-          <div class="dot-log"></div>
-          <h4>${l.MovementDetail || l["Movement Detail"] || 'Update'}</h4>
-          <p><i class="far fa-clock"></i> ${l.Date || ''} | ${l.Time || ''} &nbsp;•&nbsp; <i class="fas fa-map-pin"></i> ${l.Location || ''}</p>
-        </div>`;
-      });
-      document.getElementById('vLog').innerHTML = lHtml || '<p>No movement history available.</p>';
-    }
-
-    async function executeV143() {
-      const awb = document.getElementById('vInp').value.trim();
-      if (!awb) { showToast("Please enter AWB Number."); return; }
-      const btn = document.getElementById('vBtn');
-      btn.innerText = "Connecting...";
-      btn.disabled = true;
-
-      try {
-        const data = await callCourierMitra(awb);
-        if (data && data.Status === "SUCCESS" && data.TrackingDetails && data.TrackingDetails.length > 0) {
-          await renderTrackingData(data);
-          showToast("AWB Found: " + awb);
+          const p1 = await geocode(s.Origin);
+          const p2 = await geocode(s.Destination);
+          if (mapObj) mapObj.remove();
+          mapObj = L.map('trkMap', { zoomControl: false, attributionControl: false });
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(mapObj);
+          const path = L.polyline.antPath([p1, p2], { color: '#e60000', weight: 3 }).addTo(mapObj);
+          L.marker(p1).addTo(mapObj);
+          L.marker(p2).addTo(mapObj);
+          mapObj.fitBounds(path.getBounds(), { padding: [50, 50] });
         } else {
-          showToast("Wrong AWB Number or Not Found.");
+          alert(data.Message || 'AWB Number not found.');
         }
-      } catch (e) {
-        showToast("API Network/CORS blocked. Loading Demo Preview for DM608416...");
-        loadDemoTracking();
+      } catch(e) {
+        alert('Error connecting to track.php. Make sure track.php is uploaded in public_html.');
       } finally {
-        btn.innerText = "Track Shipment";
-        btn.disabled = false;
+        btn.innerText = 'Track Shipment';
       }
     }
 
-    function loadDemoTracking() {
-      document.getElementById('vInp').value = 'DM608416';
-      const demoData = {
-        "Status": "SUCCESS",
-        "Message": "AwbNo Found.",
-        "TrackingDetails": [
-          {
-            "AwbNo": "DM608416",
-            "PacketStatus": "BOOKED",
-            "BookingDate": "27-Mar-2026",
-            "Origin": "GURUGRAM",
-            "Destination": "CHINCHWAD, INDIA",
-            "EstimatedDeliveryDate": "",
-            "ConsigneeName": "SAAM ROYAL SOLUTIONS PVT LTD",
-            "TrackingHistory": [
-              {
-                "Date": "27-Mar-2026",
-                "Time": "15:37",
-                "Location": "GURUGRAM",
-                "MovementDetail": "Shipment has been Booked"
-              }
-            ]
-          }
-        ]
-      };
-      renderTrackingData(demoData);
-      showToast("Loaded Sample Tracking: DM608416");
+    /* ===== VOLUMETRIC CALCULATOR ===== */
+    function addBox() {
+      document.getElementById('vBoxes').insertAdjacentHTML('beforeend', `<div class="box-row"><span style="position:absolute;right:10px;top:4px;cursor:pointer;font-weight:bold;" onclick="this.parentElement.remove()">×</span><div class="box-inputs"><div><input type="number" class="vL" value="0"></div><div><input type="number" class="vW" value="0"></div><div><input type="number" class="vH" value="0"></div><div><input type="number" step="0.1" class="vA" value="0"></div></div></div>`);
     }
-
-    /* =========================================================
-       3. SMART TOOLS: VOLUMETRIC, HSN, PINCODE
-    ========================================================= */
-    function calcVolumetric() {
-      const l = parseFloat(document.getElementById('volL').value) || 0;
-      const w = parseFloat(document.getElementById('volW').value) || 0;
-      const h = parseFloat(document.getElementById('volH').value) || 0;
-      const actual = parseFloat(document.getElementById('volActual').value) || 0;
-      const div = parseFloat(document.getElementById('volDiv').value) || 5000;
-
-      if (!l || !w || !h) {
-        document.getElementById('volRes').innerText = "Please enter valid dimensions (L, W, H).";
-        return;
-      }
-      const volWt = (l * w * h) / div;
-      const chargeable = Math.max(actual, volWt);
-      document.getElementById('volRes').innerHTML =
-        `Volumetric Weight: <b>${volWt.toFixed(2)} KG</b> (÷${div})<br>` +
-        `Actual Weight: <b>${actual.toFixed(2)} KG</b><br>` +
-        `Chargeable Weight: <b style="color:#e60000;">${chargeable.toFixed(2)} KG</b>`;
-    }
-
-    const hsnDatabase = [
-      { code: "8517", desc: "Mobile Phones, Smartphones & Routers", gst: "18%" },
-      { code: "8471", desc: "Laptops, Computers & Data Processing Units", gst: "18%" },
-      { code: "6109", desc: "T-Shirts, Knitted Cotton Garments", gst: "5% / 12%" },
-      { code: "6203", desc: "Men's Suits, Trousers & Denim Jeans", gst: "12%" },
-      { code: "3004", desc: "Medicaments / Pharmaceuticals (Retail Pack)", gst: "12%" },
-      { code: "0902", desc: "Tea (Black Tea & Green Tea)", gst: "5%" },
-      { code: "0910", desc: "Spices (Ginger, Turmeric, Cardamom, Masala)", gst: "5%" },
-      { code: "3005", desc: "Bandages, Dressings & Medical Cotton", gst: "12%" },
-      { code: "8708", desc: "Auto Parts & Accessories (Vehicles)", gst: "18% / 28%" },
-      { code: "8481", desc: "Industrial Valves, Taps & Machinery Parts", gst: "18%" },
-      { code: "7113", desc: "Imitation Jewellery & Precious Metal Ornaments", gst: "3%" },
-      { code: "4202", desc: "Leather Bags, Handbags & Travel Luggage", gst: "18%" },
-      { code: "9403", desc: "Furniture & Home Decor Items", gst: "18%" },
-      { code: "3304", desc: "Beauty / Makeup / Skincare Cosmetics", gst: "18%" },
-      { code: "8504", desc: "Electrical Transformers & Power Adapters", gst: "18%" },
-      { code: "7326", desc: "Handicrafts & Iron/Steel Articles", gst: "18%" }
-    ];
-
-    function searchHSN() {
-      const q = document.getElementById('hsnSearch').value.trim().toLowerCase();
-      const box = document.getElementById('hsnRes');
-      if (!q) { box.innerHTML = "Type above to search common Export/Import HSN codes..."; return; }
-      const results = hsnDatabase.filter(item =>
-        item.code.includes(q) || item.desc.toLowerCase().includes(q)
-      );
-      if (!results.length) { box.innerHTML = "No HSN code found. Please contact support for custom classification."; return; }
-      box.innerHTML = results.map(r =>
-        `<div style="padding:6px 0; border-bottom:1px solid #e2e8f0;">
-          <b style="color:#e60000;">HSN ${r.code}</b> — ${r.desc} <span style="color:#16a34a;">(GST: ${r.gst})</span>
-        </div>`
-      ).join('');
-    }
-
-    const pinDatabase = [
-      { pin: "122001", city: "Gurugram, Haryana (HQ)", type: "Domestic" },
-      { pin: "110001", city: "New Delhi / Connaught Place", type: "Domestic" },
-      { pin: "411033", city: "Chinchwad / Pune, Maharashtra", type: "Domestic" },
-      { pin: "400001", city: "Mumbai, Maharashtra", type: "Domestic" },
-      { pin: "560001", city: "Bengaluru, Karnataka", type: "Domestic" },
-      { pin: "600001", city: "Chennai, Tamil Nadu", type: "Domestic" },
-      { pin: "500001", city: "Hyderabad, Telangana", type: "Domestic" },
-      { pin: "700001", city: "Kolkata, West Bengal", type: "Domestic" },
-      { pin: "380001", city: "Ahmedabad, Gujarat", type: "Domestic" },
-      { pin: "302001", city: "Jaipur, Rajasthan", type: "Domestic" },
-      { pin: "USA", city: "United States — All ZIP Codes (Intl Air Express)", type: "International" },
-      { pin: "UK", city: "United Kingdom — All Postcodes (Intl Air Express)", type: "International" },
-      { pin: "UAE", city: "Dubai / Abu Dhabi — UAE", type: "International" },
-      { pin: "CAN", city: "Canada — All Postal Codes", type: "International" },
-      { pin: "AUS", city: "Australia — All Postcodes", type: "International" },
-      { pin: "SGP", city: "Singapore — Islandwide", type: "International" }
-    ];
-
-    function searchPin() {
-      const q = document.getElementById('pinSearch').value.trim().toLowerCase();
-      const box = document.getElementById('pinRes');
-      if (!q) { box.innerHTML = "Enter Indian PIN code or international city..."; return; }
-      const results = pinDatabase.filter(item =>
-        item.pin.toLowerCase().includes(q) || item.city.toLowerCase().includes(q)
-      );
-      if (!results.length) { box.innerHTML = "No exact match. Our network covers 220+ countries and 19,000+ Indian PINs—contact +91 8181810580."; return; }
-      box.innerHTML = results.map(r =>
-        `<div style="padding:6px 0; border-bottom:1px solid #e2e8f0;">
-          <b style="color:#010d1a;">${r.pin}</b> — ${r.city} <span style="font-size:11px; color:#e60000;">[${r.type}]</span>
-        </div>`
-      ).join('');
-    }
-
-    /* =========================================================
-       4. 3-STEP QUOTE MATRIX
-    ========================================================= */
-    let currentMode = 'International';
-    let currentStep = 1;
-
-    function setMode(btn, mode) {
-      currentMode = mode;
-      document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      showToast('Mode selected: ' + mode);
-    }
-
-    function updateStepUI() {
-      document.querySelectorAll('.q-step').forEach((el, idx) => {
-        el.classList.toggle('active', idx + 1 === currentStep);
+    function calcVol() {
+      const div = parseFloat(document.getElementById('vMode').value);
+      let tV = 0, tA = 0;
+      document.querySelectorAll('#vBoxes .box-row').forEach(r => {
+        const l = +r.querySelector('.vL').value || 0, w = +r.querySelector('.vW').value || 0, h = +r.querySelector('.vH').value || 0, a = +r.querySelector('.vA').value || 0;
+        if (l && w && h) tV += (l * w * h) / div;
+        tA += a;
       });
-      for (let i = 1; i <= 3; i++) {
-        const ind = document.getElementById('stepInd' + i);
-        ind.classList.remove('active', 'done');
-        if (i < currentStep) ind.classList.add('done');
-        if (i === currentStep) ind.classList.add('active');
-      }
-      document.getElementById('prevBtn').style.display = currentStep === 1 ? 'none' : 'inline-flex';
-      document.getElementById('nextBtn').style.display = currentStep === 3 ? 'none' : 'inline-flex';
-      document.getElementById('submitBtn').style.display = currentStep === 3 ? 'inline-flex' : 'none';
+      document.getElementById('vFinal').innerText = Math.max(tV, tA).toFixed(2) + ' KG';
+      document.getElementById('vSub').innerText = `Volumetric: ${tV.toFixed(2)} KG | Actual: ${tA.toFixed(2)} KG`;
     }
 
-    function validateStep(step) {
-      if (step === 1) {
-        const name = document.getElementById('qName').value.trim();
-        const phone = document.getElementById('qPhone').value.trim();
-        if (!name || !phone) { showToast('Please enter Name and Phone number.'); return false; }
-      }
-      if (step === 2) {
-        const dest = document.getElementById('qDest').value.trim();
-        if (!dest) { showToast('Please enter Destination City / Country.'); return false; }
-      }
-      return true;
+    /* ===== HSN FINDER ===== */
+    fetch("https://docs.google.com/spreadsheets/d/1fLnlQNAQQLtF_Eh81yjilKJS1TO3JqNomt7YGlGpppw/export?format=csv&gid=0")
+      .then(r => r.text()).then(t => {
+        hsnDb = t.split('\n').slice(1).map(l => {
+          const p = l.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+          return { c: p[0]?.replace(/"/g, '').trim(), d: p[1]?.replace(/"/g, '').trim() };
+        }).filter(x => x.c);
+      }).catch(() => {});
+    function searchHSN(val) {
+      const box = document.getElementById('hsnSug'), q = val.toLowerCase().trim();
+      if (q.length < 2) { box.style.display = 'none'; return; }
+      const hits = hsnDb.filter(i => i.c.toLowerCase().includes(q) || (i.d||'').toLowerCase().includes(q)).slice(0, 10);
+      if (!hits.length) { box.style.display = 'none'; return; }
+      box.innerHTML = hits.map(i => `<div class="sug-item" onclick="pickHSN('${i.c}','${(i.d||'').replace(/'/g,"\\'")}')"><b style="color:#e60000;">${i.c}</b> — ${(i.d||'').slice(0,80)}</div>`).join('');
+      box.style.display = 'block';
     }
-
-    function nextStep() {
-      if (!validateStep(currentStep)) return;
-      if (currentStep < 3) { currentStep++; updateStepUI(); }
+    function pickHSN(c, d) {
+      document.getElementById('hsnSug').style.display = 'none';
+      document.getElementById('hsnOut').innerHTML = `<div style="background:#f8fafc;padding:20px;border-radius:10px;border:1px solid #e2e8f0;text-align:left;"><div style="font-size:20px;font-weight:900;color:#e60000;font-family:monospace;">${c}</div><div style="margin:8px 0 14px;color:#1e293b;">${d}</div><button class="btn-red" onclick="navigator.clipboard.writeText('${c}');alert('Copied!')">Copy HSN Code</button></div>`;
     }
-    function prevStep() {
-      if (currentStep > 1) { currentStep--; updateStepUI(); }
-    }
-    function goStep(step) {
-      if (step > currentStep) {
-        for (let s = currentStep; s < step; s++) { if (!validateStep(s)) return; }
-      }
-      currentStep = step;
-      updateStepUI();
-    }
-
-    function sendQuoteWhatsApp(e) {
-      e.preventDefault();
-      if (!validateStep(1)) { goStep(1); return; }
-      if (!validateStep(2)) { goStep(2); return; }
-      const weight = document.getElementById('qWeight').value.trim();
-      if (!weight) { showToast('Please enter Approx Weight in KG.'); return; }
-
-      const name = document.getElementById('qName').value.trim();
-      const phone = document.getElementById('qPhone').value.trim();
-      const email = document.getElementById('qEmail').value.trim();
-      const origin = document.getElementById('qOrigin').value.trim();
-      const dest = document.getElementById('qDest').value.trim();
-      const priority = document.getElementById('qPriority').value;
-      const pickup = document.getElementById('qPickup').value;
-      const type = document.getElementById('qType').value;
-      const dims = document.getElementById('qDims').value.trim() || 'N/A';
-      const value = document.getElementById('qValue').value.trim() || 'N/A';
-
-      const msg =
-        `Hello Nathaniel Air Express, I need a *${currentMode}* Freight Quote:%0A` +
-        `• Name: ${encodeURIComponent(name)}%0A` +
-        `• Phone: ${encodeURIComponent(phone)}%0A` +
-        `• Email: ${encodeURIComponent(email || 'N/A')}%0A` +
-        `• Origin: ${encodeURIComponent(origin || 'Gurugram')}%0A` +
-        `• Destination: ${encodeURIComponent(dest)}%0A` +
-        `• Service: ${encodeURIComponent(priority)}%0A` +
-        `• Pickup: ${encodeURIComponent(pickup)}%0A` +
-        `• Weight: ${encodeURIComponent(weight)} KG%0A` +
-        `• Type: ${encodeURIComponent(type)}%0A` +
-        `• Dimensions: ${encodeURIComponent(dims)}%0A` +
-        `• Declared Value: ${encodeURIComponent(value)}`;
-
-      window.open(`https://wa.me/918181810580?text=${msg}`, '_blank');
-    }
-
-    document.getElementById('qDate').valueAsDate = new Date();
   </script>
 </body>
 </html>
